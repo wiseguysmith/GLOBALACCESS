@@ -9,6 +9,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FocusGrid } from "@/components/sections/FocusGrid";
 import { InitiativeCard } from "@/components/sections/InitiativeCard";
+import { InvitationalCountdown } from "@/components/sections/InvitationalCountdown";
 
 const sanAntonioInquiries = [
   {
@@ -48,6 +49,9 @@ export function SanAntonioInquirySection() {
         <ArrowLink href={`/invitation/experiences/${flagship.slug}`} className="mt-4 text-white">
           Explore the Invitational
         </ArrowLink>
+        <div className="mt-7 max-w-3xl">
+          <InvitationalCountdown />
+        </div>
         <p className="mt-8 text-sm font-medium text-gold">Inquiries open by email</p>
         <ul className="mt-3 grid gap-3 md:grid-cols-3">
           {sanAntonioInquiries.map(({ title, description, action }) => (

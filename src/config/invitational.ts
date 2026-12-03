@@ -1,4 +1,6 @@
 export const SAN_ANTONIO_PATH = "/invitation/experiences/the-global-invitation-san-antonio-2027";
+// Count down to the start of the event day in San Antonio, independent of tee time.
+export const SAN_ANTONIO_EVENT_DAY = "2027-02-03T00:00:00-06:00";
 export const TEAM_APPLICATION_PATH = "/invitation/inquire/golf";
 // Replace null values with organizer-approved copy when the format is finalized.
 export const tournamentDetails: { label: string; value: string | null }[] = [

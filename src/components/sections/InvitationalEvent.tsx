@@ -5,6 +5,7 @@ import { publicEventApprovals, TEAM_APPLICATION_PATH, eventFaqs, tournamentDetai
 import { SignatureGallery } from "./SignatureGallery";
 import { SummitProgram } from "./SummitProgram";
 import { SignatureMotion } from "./SignatureMotion";
+import { InvitationalCountdown } from "./InvitationalCountdown";
 
 export function InvitationalEvent() {
   return (
@@ -25,6 +26,12 @@ export function InvitationalEvent() {
           <div className="sg-hero-footer"><span>Briggs Ranch Golf Club · Future in Finance Summit</span><span>February 3–4, 2027</span></div>
         </div>
       </section>
+
+      <div className="bg-midnight py-5">
+        <div className="sg-container">
+          <InvitationalCountdown />
+        </div>
+      </div>
 
       <div className="sg-facts" aria-label="Event at a glance">
         <div><span>When</span><strong>February 3–4<span>, 2027</span></strong></div>
