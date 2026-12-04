@@ -52,6 +52,7 @@ export function SanAntonioInquirySection() {
         <div className="mt-7 max-w-3xl">
           <InvitationalCountdown />
         </div>
+        <ButtonLink href="/invitation/registration" className="mt-6">Explore passes and golf entry</ButtonLink>
         <p className="mt-8 text-sm font-medium text-gold">Inquiries open by email</p>
         <ul className="mt-3 grid gap-3 md:grid-cols-3">
           {sanAntonioInquiries.map(({ title, description, action }) => (

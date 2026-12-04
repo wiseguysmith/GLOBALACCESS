@@ -41,7 +41,7 @@ export function EventLeadForm({ category, enabled }: { category: LeadCategory; e
         <p>Vendors and service providers seeking access to attendees should use the <Link href="/invitation/inquire/sponsor" className="underline">sponsorship inquiry</Link> instead of requesting general admission.</p>
       </div>
     )}
-    {category === "summit" && <p>Planned standalone admission: $1,200 per person, including planned marketplace access. Final registration terms will be confirmed before payment opens. Golf, lodging, and golfers’ VIP experiences are excluded.</p>}
+    {category === "summit" && <p>Basic Summit Pass: $499 per person, including planned marketplace access. Final registration terms will be confirmed before payment opens. Golf, lodging, and golfers’ VIP experiences are excluded.</p>}
     {category === "sponsor" && <p>Current sponsorship discussions are for San Antonio 2027 only. Track, workshop, golf, hospitality, and marketplace opportunities are subject to review. Pricing, placements, speaking roles, and any category exclusivity are confirmed separately in a written agreement.</p>}
     {category === "vendor" && <p>The planned Summit marketplace operates during lunch, workshops, and networking, with pauses during keynotes and panels. Booth pricing, floor plan, and exhibiting terms are being finalized.</p>}
     {category === "vendor" && <p>Applications are reviewed individually. Submitting does not provide a booth or Summit admission.</p>}

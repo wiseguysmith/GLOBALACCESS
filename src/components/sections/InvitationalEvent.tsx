@@ -30,6 +30,7 @@ export function InvitationalEvent() {
       <div className="bg-midnight py-5">
         <div className="sg-container">
           <InvitationalCountdown />
+          <Link href="/invitation/registration" className="event-button mt-4">Explore passes and golf entry <ArrowUpRight size={18} /></Link>
         </div>
       </div>
 
@@ -66,7 +67,7 @@ export function InvitationalEvent() {
         <div className="sg-container">
           <div className="sg-summit-top"><div className="sg-day-marker"><span>02</span><p>Thursday<br/><strong>February 4, 2027</strong></p></div><p>San Antonio, Texas<br/><span>Venue to be announced</span></p></div>
           <div className="sg-summit-title"><p className="sg-kicker">Future in Finance Summit</p><h2>The next conversation<br/>is about <em>what’s next.</em></h2><p>From financial fundamentals to new market infrastructure. A planned day of keynotes, panels, educational workshops, a marketplace, and an evening reception.</p></div>
-          <div className="sg-summit-grid"><div className="sg-summit-image"><Image src="/images/conference.webp" alt="Editorial photograph of a conference audience, illustrating the Summit conversation" fill quality={80} sizes="(min-width: 900px) 45vw, 100vw"/><span>Editorial image · Summit venue to be announced</span></div><div className="sg-summit-program"><p className="sg-kicker">Perspectives that cross boundaries</p>{[["01","Main-stage keynotes & panels"],["02","Practical educational workshops"],["03","Marketplace & professional connections"],["04","An evening reception"]].map(([number,title])=><div key={number}><span>{number}</span><h3>{title}</h3><ArrowUpRight size={20} strokeWidth={1}/></div>)}<p>Golf participants receive two Summit admissions with their fully paid team. Summit-only guests follow a separate invitation process.</p><Link href="/invitation/inquire/summit" className="sg-text-link">Request a Summit Invitation <ArrowUpRight size={18}/></Link><p className="sg-program-footnote">Planned Summit-only admission: $1,200, including marketplace access. Subject to final registration terms; payment is not open.</p></div></div>
+          <div className="sg-summit-grid"><div className="sg-summit-image"><Image src="/images/conference.webp" alt="Editorial photograph of a conference audience, illustrating the Summit conversation" fill quality={80} sizes="(min-width: 900px) 45vw, 100vw"/><span>Editorial image · Summit venue to be announced</span></div><div className="sg-summit-program"><p className="sg-kicker">Perspectives that cross boundaries</p>{[["01","Main-stage keynotes & panels"],["02","Practical educational workshops"],["03","Marketplace & professional connections"],["04","An evening reception"]].map(([number,title])=><div key={number}><span>{number}</span><h3>{title}</h3><ArrowUpRight size={20} strokeWidth={1}/></div>)}<p>Golf participants receive two Summit admissions with their fully paid team. Summit-only guests follow a separate invitation process.</p><Link href="/invitation/inquire/summit" className="sg-text-link">Request a Summit Invitation <ArrowUpRight size={18}/></Link><p className="sg-program-footnote">Basic Summit Pass: $499, including marketplace access. Subject to final registration terms; payment is not open.</p></div></div>
         </div>
       </section>
 
