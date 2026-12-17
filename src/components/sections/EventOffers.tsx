@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { eventDetails, ticketOptions, usd, teamPrice, type TicketProduct } from "@/config/event-offers";
 import { siteConfig } from "@/config/site";
-import { friendlySkyDestinations, registrationWorkflow } from "@/lib/registration/friendly-sky";
+import { friendlySkyDestinations, friendlySkyInstructions, registrationWorkflow } from "@/lib/registration/friendly-sky";
 import { TeamHospitalityEstimate } from "./TeamHospitalityEstimate";
 
 export function EventOffers({ products = ["solo", "soloHospitality", "team", "summit", "gcn"] }: { products?: TicketProduct[] }) {
@@ -17,7 +17,7 @@ export function EventOffers({ products = ["solo", "soloHospitality", "team", "su
         {product === "team" && <><p className="offer-note">Hospitality: none {usd(teamPrice(0))} · one golfer {usd(teamPrice(1))} · both golfers {usd(teamPrice(2))}.</p><TeamHospitalityEstimate /></>}
         {(product === "soloHospitality" || product === "team") && <p className="offer-note">{eventDetails.hospitality.availability}. Accommodation dates, allocation, and terms will be supplied through registration.</p>}
         <a className="event-button mt-6" href={destination ?? `mailto:${siteConfig.contactEmail}?subject=${encodeURIComponent(`${eventDetails.edition} | ${offer.name}`)}`}>{destination ? `Continue with Friendly Sky — ${offer.name}` : `Inquire about ${offer.name}`}</a>
-        <p className="offer-note">{destination ? "Application and availability requirements apply. Continue for the provider’s current instructions and terms." : "Online registration is not available here yet. Email inquiries do not reserve admission or collect payment."}</p>
+        <p className="offer-note">{destination ? friendlySkyInstructions(product) : "This package is not connected to online registration yet. Email inquiries do not reserve admission or collect payment."}</p>
       </article>;
     })}</div>
     <div className="offer-provider"><h3>One official registration pathway.</h3><p>{registrationWorkflow}</p><p>Every golfer receives Summit admission. Hospitality is an optional {usd(eventDetails.hospitality.amount)} per golfer and has its own availability. GCN membership is a separate 12-month relationship network; it does not include golf or hospitality.</p><Link href="/invitation/event-terms">Event terms and registration support</Link></div>

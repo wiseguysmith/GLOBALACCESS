@@ -10,7 +10,7 @@
 - GDA adds tokenization and real-estate-backed credit development verticals while retaining readiness and regulated-activity notices. GSA updates Africa to active without project/country disclosures.
 
 ## Friendly Sky configuration required
-No verified Friendly Sky production pathways were found in the checked-out repository. Do not invent them. Supply organizer-verified public HTTPS destinations in hosting configuration:
+The existing events.globalaccess.live white-label site has now been verified through its public pages. The Basic Summit Pass ($499) and Twosome Package ($4,000 per person / two golfers) have verified default package-group links. Visitors are instructed which named package to select; no unsupported product-level deep links are invented. Solo $4,000, solo hospitality, per-golfer team hospitality, and GCN membership still require provider alignment. Environment overrides are supported:
 - FRIENDLY_SKY_SOLO_URL
 - FRIENDLY_SKY_SOLO_HOSPITALITY_URL
 - FRIENDLY_SKY_TEAM_URL
@@ -19,7 +19,7 @@ No verified Friendly Sky production pathways were found in the checked-out repos
 
 The team destination must allow separate hospitality selections for each golfer. Confirm provider ownership, products, inclusions, qualification instructions, availability handling, and approved terms before configuring. No keys are needed in public links. This implementation uses normal outbound navigation to the verified white-label pathway; no iframe, new checkout, or CSP relaxation is introduced. If embedded delivery under a specific GLOBAL subdomain is required, supply the verified hostname/provider instructions first.
 
-Until configured, pages clearly state online registration is unavailable and offer email inquiry to the repository's existing public contact (siteConfig.contactEmail). An email inquiry does not reserve admission. Existing inquiry forms appear only when their verified delivery infrastructure is configured. Partnership email drafts request the suggested identity, professional, organization, country, interest, and objectives fields.
+For remaining unconnected products, pages clearly state online registration is unavailable and offer email inquiry to the repository's existing public contact (siteConfig.contactEmail). An email inquiry does not reserve admission. Existing inquiry forms appear only when their verified delivery infrastructure is configured. Partnership email drafts request the suggested identity, professional, organization, country, interest, and objectives fields.
 
 ## Retired website transaction flow
 - /api/event/pay, /api/event/teams, and /api/applications refuse new independent ticketing/application creation.
@@ -30,7 +30,7 @@ Until configured, pages clearly state online registration is unavailable and off
 - Obsolete payment/admission-invitation emails are suppressed; historical reconciliation and payment-status support remain available.
 
 ## Deferred or approval-dependent
-- Production Friendly Sky URLs and exact provider instructions.
+- Remaining Friendly Sky product URLs after package alignment, and provider launch/payment-processing confirmation.
 - Hospitality allocation, accommodation dates/terms, availability source, and fulfillment details.
 - Final Summit venue, tournament format, handicaps, scoring, and official rules.
 - Final cancellation/refund/transfer terms; no invented review SLA or split-payment deadline.

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ticketOptions, teamPrice, eventDetails, membershipBenefits, summitBenefits } from '../src/config/event-offers.ts';
-import { friendlySkyDestinations, registrationHref, verifiedPublicUrl } from '../src/lib/registration/friendly-sky.ts';
+import { friendlySkyDestinations, registrationHref, verifiedPublicUrl, publishedFriendlySkyOptions, friendlySkyInstructions } from '../src/lib/registration/friendly-sky.ts';
 
 test('approved public prices and per-golfer hospitality totals stay consistent', () => {
   assert.deepEqual(Object.fromEntries(Object.entries(ticketOptions).map(([key,value])=>[key,value.amount])), { solo:400000, soloHospitality:500000, team:800000, summit:49900, gcn:120000 });
@@ -22,8 +22,15 @@ test('missing or invalid provider destinations cannot invent a purchase link', (
   const previous=keys.map(key=>process.env[key]);
   try {
     keys.forEach(key=>delete process.env[key]);
-    assert.ok(Object.values(friendlySkyDestinations()).every(value=>value===null));
+    assert.equal(registrationHref('team'),publishedFriendlySkyOptions.team);
+    assert.equal(registrationHref('summit'),publishedFriendlySkyOptions.summit);
+    assert.deepEqual(['solo','soloHospitality','gcn'].map(key=>friendlySkyDestinations()[key]),[null,null,null]);
+    assert.ok(friendlySkyInstructions('team').includes('Twosome Package'));
+    assert.ok(friendlySkyInstructions('summit').includes('optional attendee profile questions'));
+    process.env.FRIENDLY_SKY_TEAM_URL='';
     assert.equal(registrationHref('team'),'/invitation/registration#team');
+    process.env.FRIENDLY_SKY_SUMMIT_URL='javascript:alert(1)';
+    assert.equal(friendlySkyDestinations().summit,null);
     process.env.FRIENDLY_SKY_TEAM_URL='https://registration.example.test/team';
     assert.equal(registrationHref('team'),'https://registration.example.test/team');
     assert.equal(registrationHref('solo'),'/invitation/registration#solo');
