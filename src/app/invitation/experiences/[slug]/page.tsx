@@ -127,7 +127,7 @@ export default async function EventPage({ params }: PageProps<"/invitation/exper
           <div className="lg:col-span-4">
             <Eyebrow>Overview</Eyebrow>
             <h2 id="overview-heading" className="text-headline mt-6 text-ink">
-              Two days. <span className="serif-accent text-gold-ink">One room.</span>
+              Three days. <span className="serif-accent text-gold-ink">One room.</span>
             </h2>
           </div>
           <div className="text-lede space-y-6 text-ink-soft lg:col-span-7 lg:col-start-6">

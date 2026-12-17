@@ -64,7 +64,7 @@ export default function ExperiencesPage() {
             title="GLOBAL Invitational — San Antonio, 2027."
             intro={
               <p>
-                Our first flagship gathering: two days on the course and in the room, bringing
+                Our first flagship gathering: three days on the course and in the room, bringing
                 together private markets, modern financial infrastructure, and the relationships that
                 connect them.
               </p>

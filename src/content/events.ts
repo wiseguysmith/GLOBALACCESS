@@ -20,12 +20,12 @@ const events: GlobalEvent[] = [
     venue: "Golf day at Briggs Ranch Golf Club",
     dateLabel: eventDetails.dates,
     startDate: eventDetails.golfIso,
-    endDate: eventDetails.summitIso,
+    endDate: eventDetails.summitEndIso,
     summary:
-      `Golf at Briggs Ranch on February 3. The Future in Finance Summit on February 4. Solo golf ${usd(ticketOptions.solo.amount)}; two-person teams ${usd(ticketOptions.team.amount)}. All golf entrants receive Summit admission. Hospitality is optional per golfer.`,
+      `Golf at Briggs Ranch on February 3. The Future in Finance Summit on February 4–5. Solo golf ${usd(ticketOptions.solo.amount)}; two-person teams ${usd(ticketOptions.team.amount)}. All golf entrants receive Summit admission. Hospitality is optional per golfer.`,
     description: [
-      "GLOBAL Invitational is the flagship gathering of the GLOBAL Invitational community: two days in San Antonio bringing competitive golf together with financial education, professional connections, and an exhibitor marketplace.",
-      "Day one brings a selective field of 40 two-person teams to Briggs Ranch for competitive golf. Day two is planned around finance keynotes, panels, educational workshops, a marketplace, and an evening reception. Session timings, speakers, and the Summit venue remain subject to confirmation.",
+      "GLOBAL Invitational is the flagship gathering of the GLOBAL Invitational community: three days in San Antonio bringing competitive golf together with financial education, professional connections, and an exhibitor marketplace.",
+      "Day one brings a selective field of 40 two-person teams to Briggs Ranch for competitive golf. The two-day Summit on February 4–5 is planned around finance keynotes, panels, educational workshops, a marketplace, and an evening reception. Session timings, speakers, and the Summit venue remain subject to confirmation.",
       "Participation is curated and by invitation. The program, speakers, and summit-day venue will be announced as they are confirmed.",
     ],
     image: {
@@ -40,7 +40,7 @@ const events: GlobalEvent[] = [
       href: "/invitation/experiences/the-global-invitation-san-antonio-2027",
     },
     highlights: [
-      { label: "Format", value: "Two days", note: "Golf, then summit" },
+      { label: "Format", value: "Three days", note: "Golf Feb 3 · Summit Feb 4–5" },
       { label: "Team entry", value: usd(ticketOptions.team.amount), note: "Two golfers · hospitality optional" },
       { label: "Golf field", value: "40 teams", note: "80 players, curated pairings" },
       { label: "Registration", value: "Subject to approval", note: "Solo or team entry through Friendly Sky" },
@@ -58,14 +58,14 @@ const events: GlobalEvent[] = [
         ],
       },
       {
-        label: "Day Two",
+        label: "Days Two & Three",
         title: "Future in Finance Summit — proposed program",
         items: [
           "Keynotes and panels across ten foundational finance topics",
           "Educational workshops, including a proposed DeFi lending session",
           "Marketplace access during planned lunch and networking periods",
           "Separate screened investment presentations, with applicable disclosures",
-          "Evening reception planned from 6:30 p.m.; final schedule to follow",
+          "Opening-day reception proposed from 6:30 p.m.; February 5 schedule to follow",
         ],
       },
     ],

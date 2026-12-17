@@ -45,7 +45,7 @@ export function SanAntonioInquirySection() {
         <p className="text-lede mt-4 max-w-2xl text-mist">
           The GLOBAL Invitational brings together founders, investors, family offices, finance
           professionals, and business leaders in San Antonio. The gathering begins with a field of forty two-person
-          teams / eighty golfers at Briggs Ranch Golf Club on February 3, followed by the Future in Finance Summit, where
+          teams / eighty golfers at Briggs Ranch Golf Club on February 3, followed by the Future in Finance Summit on February 4–5, where
           participants explore practical developments in finance and cross-border business.
         </p>
         <p className="mt-5 text-gold">{eventDetails.dates} · {eventDetails.location} · Golf from {usd(ticketOptions.solo.amount)} · Summit {usd(ticketOptions.summit.amount)}</p>
@@ -306,7 +306,7 @@ export function InvitationFeatureSection() {
   const pillars = [
     {
       title: "San Antonio 2027",
-      body: "February 3–4: Briggs Ranch golf and the Future in Finance Summit.",
+      body: "February 3 golf at Briggs Ranch; February 4–5 Future in Finance Summit.",
       href: "/invitation/experiences/the-global-invitation-san-antonio-2027",
     },
     {
@@ -350,7 +350,7 @@ export function InvitationFeatureSection() {
               <p className="eyebrow text-gold">{flagship.format}</p>
               <p className="mt-3 font-display text-xl font-medium text-white">{flagship.title}</p>
               <p className="mt-1 text-sm text-white/70">
-                {flagship.location} · February 3–4, 2027
+                {flagship.location} · {eventDetails.dates}
               </p>
               <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-white">
                 View the gathering

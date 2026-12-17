@@ -34,7 +34,7 @@ function EventInquiryForm({ category, enabled }: { category: LeadCategory; enabl
 
     {category === "summit" && (
       <div className="space-y-4">
-        <p className="eyebrow text-gold-ink">Future in Finance Summit · San Antonio · February 4, 2027</p>
+        <p className="eyebrow text-gold-ink">Future in Finance Summit · San Antonio · February 4–5, 2027</p>
         <p>The Summit brings together accredited investors, family offices, financial advisors, private equity leaders, and policymakers. Standalone attendance is by approved invitation.</p>
         <p>{enabled ? "Complete the short profile below. " : ""}Applications, qualification, registration, payment, and admission confirmation are managed by Friendly Sky.</p>
         <p>Golf teams receive two Summit admissions after full payment. Confirmed sponsors and speakers coordinate admission directly with the event team. Sponsors, speakers, and golf teams can contact the team about referral codes for their guests.</p>

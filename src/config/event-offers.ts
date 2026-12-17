@@ -1,7 +1,8 @@
 /** Approved public offer. All amounts are USD cents; inventory is not inferred here. */
 export const eventDetails = {
   name: "GLOBAL Invitational", edition: "San Antonio 2027", location: "San Antonio, Texas",
-  dates: "February 3–4, 2027", golfDate: "February 3, 2027", summitDate: "February 4, 2027",
+  dates: "February 3–5, 2027", golfDate: "February 3, 2027", summitDate: "February 4–5, 2027",
+  summitOpeningDate: "February 4, 2027", summitEndIso: "2027-02-05",
   golfIso: "2027-02-03", summitIso: "2027-02-04",
   startsAt: "2027-02-03T00:00:00-06:00", course: "Briggs Ranch Golf Club",
   teamCapacity: 40, golferCapacity: 80,
@@ -14,7 +15,7 @@ export const ticketOptions = {
   solo: { name: "Solo Golf Entry", amount: 400000, date: eventDetails.dates, description: "One golf tournament admission and one Future in Finance Summit admission.", inclusions: ["Golf tournament admission", "Future in Finance Summit admission"] },
   soloHospitality: { name: "Solo Golf with Hospitality", amount: 500000, date: eventDetails.dates, description: "One golf entry and Summit admission, plus overnight accommodation and dinner.", inclusions: ["Golf tournament admission", "Future in Finance Summit admission", ...eventDetails.hospitality.inclusions] },
   team: { name: "Two-Person Golf Team", amount: 800000, date: eventDetails.dates, description: "Golf admission for two players and two Future in Finance Summit admissions. Hospitality is selected individually.", inclusions: ["Golf admission for two players", "Two Future in Finance Summit admissions"] },
-  summit: { name: "Basic Summit Pass", amount: 49900, date: eventDetails.summitDate, description: "One day at the Future in Finance Summit in San Antonio.", inclusions: summitBenefits },
+  summit: { name: "Basic Summit Pass", amount: 49900, date: eventDetails.summitDate, description: "One $499 pass covers both days of the Future in Finance Summit: February 4 and 5, 2027, in San Antonio.", inclusions: summitBenefits },
   gcn: { name: "Global Capital Network", amount: 120000, date: "12-month membership", description: "A professional relationship network, separate from individual event admission.", inclusions: membershipBenefits },
 } as const;
 export type TicketProduct = keyof typeof ticketOptions;

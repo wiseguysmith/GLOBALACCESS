@@ -13,3 +13,6 @@ Public listings verify destinations and displayed products, not merchant process
 Solo base entry, solo hospitality, individually selectable team upgrades, and GCN annual membership remain inquiry-only until aligned with the approved offer. No $250 spectator pass or celebrity package is added to the main website.
 
 Public URL defaults remain overrideable with the documented server environment variables. An explicit blank or invalid override disables that destination rather than silently falling back to a different product.
+
+## Superseding Summit-date correction
+The owner clarified that one USD 499 Basic Summit Pass covers BOTH February 4 and 5, 2027. Golf remains February 3; the overall event now ends February 5. A fresh public provider inspection still showed admission on February 4 only. Purchase routing for Summit passes and golf bundles is therefore temporarily inquiry-only until two-day validity is verified in Friendly Sky; stored URLs remain available for reactivation. No hospitality nights or additional benefits are inferred. February 5 program details remain pending.

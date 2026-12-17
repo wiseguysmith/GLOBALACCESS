@@ -7,13 +7,16 @@ export const publishedFriendlySkyOptions = {
   team: "https://events.globalaccess.live/event/global-invitational-charity-golf-challenge-02-03-2027-1200/package?e=q90&pg=kw16",
   summit: "https://events.globalaccess.live/event/global-invitational-the-future-in-finance-summit-02-04-2027-0900/package?e=q90&pg=qz20",
 } as const;
+// Verify February 4–5 validity in Friendly Sky, including bundled golf passes,
+// before purchase routing is enabled again. Public listing still says February 4 only.
+export const providerSummitCoverageConfirmed = false;
 // Explicit environment overrides (including a blank value to disable) take priority.
 export function friendlySkyDestinations(): Record<TicketProduct, string | null> {
   return {
-    solo: verifiedPublicUrl(process.env.FRIENDLY_SKY_SOLO_URL),
-    soloHospitality: verifiedPublicUrl(process.env.FRIENDLY_SKY_SOLO_HOSPITALITY_URL),
-    team: verifiedPublicUrl(process.env.FRIENDLY_SKY_TEAM_URL ?? publishedFriendlySkyOptions.team),
-    summit: verifiedPublicUrl(process.env.FRIENDLY_SKY_SUMMIT_URL ?? publishedFriendlySkyOptions.summit),
+    solo: providerSummitCoverageConfirmed ? verifiedPublicUrl(process.env.FRIENDLY_SKY_SOLO_URL) : null,
+    soloHospitality: providerSummitCoverageConfirmed ? verifiedPublicUrl(process.env.FRIENDLY_SKY_SOLO_HOSPITALITY_URL) : null,
+    team: providerSummitCoverageConfirmed ? verifiedPublicUrl(process.env.FRIENDLY_SKY_TEAM_URL ?? publishedFriendlySkyOptions.team) : null,
+    summit: providerSummitCoverageConfirmed ? verifiedPublicUrl(process.env.FRIENDLY_SKY_SUMMIT_URL ?? publishedFriendlySkyOptions.summit) : null,
     gcn: verifiedPublicUrl(process.env.FRIENDLY_SKY_MEMBERSHIP_URL),
   };
 }

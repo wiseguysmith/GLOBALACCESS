@@ -41,3 +41,6 @@ For remaining unconnected products, pages clearly state online registration is u
 
 ## Validation
 Record final test/build and responsive review results in the delivery summary. No live test lead, application, payment, or external message is submitted as part of verification.
+
+## Subsequent date clarification
+One USD 499 Basic Summit Pass covers February 4 AND 5, 2027. Golf remains February 3; event dates are February 3–5. The provider listing still describes February 4 only, so pass and bundled-golf purchase routing is inquiry-only until the provider confirms two-day validity. The February 5 program is pending. No lodging nights or other hospitality inclusions are added.
