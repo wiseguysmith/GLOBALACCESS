@@ -16,9 +16,9 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
 
 export const metadata = buildMetadata({
-  title: "Opportunities — Global Invitation",
+  title: "Opportunities — GLOBAL Invitational",
   description:
-    "Strategic partnerships, business development, collaboration, and considered introductions across the GLOBAL ecosystem. Global Invitation is not an investment marketplace.",
+    "Strategic partnerships, business development, collaboration, and considered introductions across the GLOBAL ecosystem. GLOBAL Invitational is not an investment marketplace.",
   path: "/invitation/opportunities",
 });
 
@@ -46,10 +46,10 @@ export default function OpportunitiesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Global Invitation · Opportunities"
+        eyebrow="GLOBAL Invitational · Opportunities"
         breadcrumbs={[
           { label: "GLOBAL", href: "/" },
-          { label: "Global Invitation", href: "/invitation" },
+          { label: "GLOBAL Invitational", href: "/invitation" },
           { label: "Opportunities" },
         ]}
         image={{
@@ -64,17 +64,17 @@ export default function OpportunitiesPage() {
         }
         lede={
           <p>
-            Membership can open the door to relevant introductions, partnerships, and initiatives
+            Professional relationships can open the door to relevant introductions, partnerships, and initiatives
             across the GLOBAL ecosystem — always through considered, mutually agreed connections.
           </p>
         }
         actions={
-          <ButtonLink href="/invitation/apply?interest=Strategic%20Partnerships" size="lg">
-            Request an Invitation
+          <ButtonLink href="/partnerships" size="lg">
+            Explore partnerships
           </ButtonLink>
         }
       />
-      <SectionNav items={invitationNav} label="Global Invitation" />
+      <SectionNav items={invitationNav} label="GLOBAL Invitational" />
 
       <section aria-labelledby="types-heading" className="bg-ivory py-24 sm:py-32 lg:py-40">
         <div className="container-x">
@@ -117,7 +117,7 @@ export default function OpportunitiesPage() {
               One membership. <span className="serif-accent text-gold">A wider ecosystem.</span>
             </h2>
             <p className="text-lede mt-7 text-mist">
-              Global Invitation connects members to the other GLOBAL initiatives, where their
+              GLOBAL Invitational connects members to the other GLOBAL initiatives, where their
               interests and expertise are relevant.
             </p>
           </div>
@@ -143,8 +143,8 @@ export default function OpportunitiesPage() {
 
       <section className="bg-ivory py-20 sm:py-28">
         <div className="container-x">
-          <NoticePanel title="What Global Invitation is not" className="max-w-4xl">
-            Global Invitation is not a securities marketplace, broker, or investment platform. It does
+          <NoticePanel title="What GLOBAL Invitational is not" className="max-w-4xl">
+            GLOBAL Invitational is not a securities marketplace, broker, or investment platform. It does
             not offer, sell, recommend, or arrange investments or financial products. Membership
             does not guarantee access to any investment or transaction. Any regulated activity is
             the sole responsibility of appropriately licensed parties.
@@ -153,7 +153,7 @@ export default function OpportunitiesPage() {
       </section>
 
       <CtaBand
-        eyebrow="Global Invitation"
+        eyebrow="GLOBAL Invitational"
         image={{ src: "/images/terrace.webp", alt: "" }}
         title="Begin with the right introduction."
         body={<p>Request an invitation and tell us what you are building, exploring, or seeking.</p>}
@@ -171,7 +171,7 @@ export default function OpportunitiesPage() {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "GLOBAL", path: "/" },
-          { name: "Global Invitation", path: "/invitation" },
+          { name: "GLOBAL Invitational", path: "/invitation" },
           { name: "Opportunities", path: "/invitation/opportunities" },
         ])}
       />

@@ -11,7 +11,7 @@ export interface InitiativeTheme {
 
 export interface Initiative {
   id: InitiativeId;
-  /** Full public name, e.g. "Global Invitation". */
+  /** Full public name, e.g. "GLOBAL Invitational". */
   name: string;
   /** Short name used in navigation. */
   navLabel: string;

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { useRef, useState, type FormEvent } from "react";
 import { leadFields, leadLabels, summitTopics, type LeadCategory } from "@/lib/registration/leads";
-export function EventLeadForm({ category, enabled }: { category: LeadCategory; enabled: boolean }) {
+function EventInquiryForm({ category, enabled }: { category: LeadCategory; enabled: boolean }) {
   const [message, setMessage] = useState(""); const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false); const [done, setDone] = useState(false);
   const started = useRef(0); const formRef = useRef<HTMLFormElement>(null);
@@ -31,17 +31,17 @@ export function EventLeadForm({ category, enabled }: { category: LeadCategory; e
         <p>{siteConfig.contactEmail}</p>
       </div>
     )}
-    {category === "golf" && <div className="space-y-3"><p><strong>A curated field. A competitive spirit.</strong> $10,000 per two-person team, subject to approval. Apply → Review → Acceptance → Payment → Confirmation.</p><p>Applications do not reserve a team place. Accepted teams will be invited to pay when registration opens. Tournament format, handicap requirements, and official competition rules will follow once finalized.</p></div>}
+
     {category === "summit" && (
       <div className="space-y-4">
         <p className="eyebrow text-gold-ink">Future in Finance Summit · San Antonio · February 4, 2027</p>
         <p>The Summit brings together accredited investors, family offices, financial advisors, private equity leaders, and policymakers. Standalone attendance is by approved invitation.</p>
-        <p>{enabled ? "Complete the short profile below. " : ""}We aim to review requests within 48 hours. If approved, you’ll receive a personal registration link. Requests with an invitation or referral code receive priority review.</p>
+        <p>{enabled ? "Complete the short profile below. " : ""}Applications, qualification, registration, payment, and admission confirmation are managed by Friendly Sky.</p>
         <p>Golf teams receive two Summit admissions after full payment. Confirmed sponsors and speakers coordinate admission directly with the event team. Sponsors, speakers, and golf teams can contact the team about referral codes for their guests.</p>
         <p>Vendors and service providers seeking access to attendees should use the <Link href="/invitation/inquire/sponsor" className="underline">sponsorship inquiry</Link> instead of requesting general admission.</p>
       </div>
     )}
-    {category === "summit" && <p>Basic Summit Pass: $499 per person, including planned marketplace access. Final registration terms will be confirmed before payment opens. Golf, lodging, and golfers’ VIP experiences are excluded.</p>}
+
     {category === "sponsor" && <p>Current sponsorship discussions are for San Antonio 2027 only. Track, workshop, golf, hospitality, and marketplace opportunities are subject to review. Pricing, placements, speaking roles, and any category exclusivity are confirmed separately in a written agreement.</p>}
     {category === "vendor" && <p>The planned Summit marketplace operates during lunch, workshops, and networking, with pauses during keynotes and panels. Booth pricing, floor plan, and exhibiting terms are being finalized.</p>}
     {category === "vendor" && <p>Applications are reviewed individually. Submitting does not provide a booth or Summit admission.</p>}
@@ -77,4 +77,9 @@ export function EventLeadForm({ category, enabled }: { category: LeadCategory; e
     </fieldset>
     <p role="status" aria-live="polite">{message}</p>
   </form>;
+}
+
+export function EventLeadForm(props: { category: LeadCategory; enabled: boolean }) {
+ if (props.category === "golf" || props.category === "summit") return <p>Applications and registration are managed by Friendly Sky. <Link href="/invitation/registration" className="underline">View registration pathways</Link>.</p>;
+ return <EventInquiryForm {...props}/>;
 }

@@ -18,13 +18,13 @@ async function reserve(db, key, mode='split') { return (await db.query('select p
 async function payments(db,team) { return (await db.query('select * from event_payments where team_id=$1 order by player',[team.id])).rows; }
 async function apply(db,p,event,state='paid') { return (await db.query('select public.apply_event_payment($1,$2,$3,$4,$5,$6) as status',[event,p.id,`cs_${p.id}`,`pi_${p.id}`,state,p.amount])).rows[0].status; }
 
-test('server prices and input validation match owner offer', () => {
+test('legacy payment reconciliation keeps historical amounts and validation', () => {
   assert.deepEqual(obligations('full'),[1000000]); assert.deepEqual(obligations('split'),[500000,500000]);
   assert.equal(validateGolfers(golfers),true); assert.equal(validateGolfers([golfers[0],golfers[0]]),false);
   assert.equal(teamStatus([{amount:500000,status:'paid'}],1000000,'HELD_PENDING_PAYMENT'),'PARTIALLY_PAID');
   assert.equal(teamStatus([{amount:1000000,status:'paid'}],1000000,'EXPIRED'),'MANUAL_REVIEW');
 });
-test('golf applications require two distinct golfers and teammate permission', () => {
+test('legacy team application records validate two distinct golfers and teammate permission', () => {
   const valid={name:'Captain',email:'captain@example.test',teammateName:'Teammate',teammateEmail:'teammate@example.test',background:'Founder',consent:true,teammateConsent:true};
   assert.deepEqual(validateLead('golf',valid).errors,{});
   assert.ok(validateLead('golf',{...valid,teammateEmail:'CAPTAIN@example.test'}).errors.teammateEmail);

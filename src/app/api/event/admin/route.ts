@@ -2,7 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 import { db, reconcileSession, stripeClient, type Payment } from "@/lib/registration/backend";
 import { sendEventMail } from "@/lib/registration/mail";
 import { reply } from "@/lib/registration/request";
-import { summitReady, reconcileSummit, type SummitOrder } from "@/lib/registration/summit";
+import { reconcileSummit, type SummitOrder } from "@/lib/registration/summit";
 export const runtime = "nodejs";
 export async function POST(request: Request) {
   const expected = process.env.EVENT_ADMIN_SECRET;
@@ -11,8 +11,7 @@ export async function POST(request: Request) {
   const body = await request.json().catch(() => ({}));
   try {
     if (body.action === "approve_summit") {
-      if (!summitReady() || !/^[a-f0-9-]{36}$/.test(String(body.leadId))) return reply({ error: "Summit registration is not approved/configured." }, 409);
-      return reply({ orderId: await db("rpc/approve_summit_lead", "POST", { p_lead: body.leadId }) });
+      return reply({ error: "Participant qualification and admission are managed by Friendly Sky." }, 409);
     }
     if (body.action === "export") {
       return reply({ teams: await db("event_teams?order=created_at.desc&limit=100"), payments: await db("event_payments?limit=200"), admissions: await db("event_admissions?limit=200"), summitOrders: await db("event_summit_orders?limit=1000"), leads: await db("event_leads?order=created_at.desc&limit=1000"), unsent: await db("event_outbox?sent_at=is.null&select=id,kind,attempts,last_error&limit=100") });

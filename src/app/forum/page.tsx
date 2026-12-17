@@ -34,7 +34,7 @@ const formats = [
   { title: "Perspectives", body: "Considered essays from GLOBAL and invited contributors.", meta: "Publishing now" },
   { title: "Interviews", body: "Conversations with practitioners across markets and sectors.", meta: "In development" },
   { title: "Discussions", body: "Moderated exchanges on questions that deserve more than one view.", meta: "In development" },
-  { title: "Event insights", body: "Reflections and takeaways from Global Invitation experiences.", meta: "In development" },
+  { title: "Event insights", body: "Reflections and takeaways from GLOBAL Invitational experiences.", meta: "In development" },
 ];
 
 export default function ForumPage() {
@@ -172,7 +172,7 @@ export default function ForumPage() {
       <RelationToGlobal current="forum">
         <p>
           Global Forum is where the ecosystem thinks out loud. It gives context to the conversations
-          held at Global Invitation experiences, and draws on perspectives from Global South Access,
+          held at GLOBAL Invitational experiences, and draws on perspectives from Global South Access,
           Global Digital Access, and Global Capital Network.
         </p>
       </RelationToGlobal>

@@ -45,8 +45,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/invitation/membership", destination: "/invitation", statusCode: 301 },
-      { source: "/invitation/apply", destination: "/invitation/experiences/the-global-invitation-san-antonio-2027", statusCode: 301 },
+      { source: "/invitation/membership", destination: "/capital", statusCode: 301 },
+      { source: "/invitation/apply", destination: "/invitation/registration", statusCode: 301 },
     ];
   },
   async headers() {

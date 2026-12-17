@@ -30,7 +30,7 @@ export default function PrivacyPage() {
         event, and preference details you submit, along with any permissions you select.
       </p>
       <p>
-        When event checkout is available, the payment provider processes your payment details.
+        Friendly Sky provides the event ticketing platform and manages applications, participant qualification, registration, payment, and admission confirmation. Its applicable privacy and registration terms will be provided through the official pathway. When event checkout is available, the payment provider processes your payment details.
         We receive information needed to manage the registration, such as the payment status,
         amount, and transaction reference.
       </p>
@@ -42,7 +42,7 @@ export default function PrivacyPage() {
 
       <h2>2. How we use information</h2>
       <ul>
-        <li>To review invitation requests and assess alignment with the Global Invitation community.</li>
+        <li>To review invitation requests and assess alignment with the GLOBAL Invitational community.</li>
         <li>To respond to inquiries and continue conversations you have started with us.</li>
         <li>To arrange introductions — only with your agreement.</li>
         <li>To protect the Site against spam, abuse, and security threats.</li>

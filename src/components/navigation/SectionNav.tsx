@@ -6,7 +6,7 @@ import type { NavItem } from "@/types";
 import { cn } from "@/lib/cn";
 
 /**
- * Secondary navigation for multi-page initiatives (Global Invitation).
+ * Secondary navigation for multi-page initiatives (GLOBAL Invitational).
  * Scrolls horizontally inside its own track on narrow screens.
  */
 export function SectionNav({ items, label }: { items: NavItem[]; label: string }) {

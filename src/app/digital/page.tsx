@@ -16,7 +16,7 @@ const gda = initiatives.digital;
 export const metadata = buildMetadata({
   title: "Global Digital Access (GDA) — Physical Value, Digital Infrastructure",
   description:
-    "Global Digital Access explores and coordinates the responsible digital transformation of real-world assets — tokenization readiness, compliance-aware technology, and institutional interoperability.",
+    "Global Digital Access coordinates infrastructure development for asset tokenization and real-estate-backed credit, with verification, specialist partnerships, and compliance-aware design.",
   path: "/digital",
 });
 
@@ -79,7 +79,7 @@ export default function DigitalPage() {
         lede={
           <p>
             Exploring and coordinating the responsible digital transformation of real-world assets —
-            from tokenization readiness to the infrastructure that supports it.
+            with two primary infrastructure development verticals: asset tokenization and real-estate-backed credit.
           </p>
         }
         actions={
@@ -93,6 +93,8 @@ export default function DigitalPage() {
           </>
         }
       />
+
+      <section className="bg-paper py-24"><div className="container-x"><SectionHeading eyebrow="Two primary development verticals" title="Real assets. Carefully built infrastructure." intro={<p>GDA develops and coordinates infrastructure with specialist partners. These are development priorities, not operational financial products or offers of credit.</p>}/><div className="mt-14 grid gap-8 lg:grid-cols-2">{[{title:"Asset tokenization",items:["Real-world asset tokenization","Real estate tokenization readiness","Legal and technical structuring coordination","Blockchain infrastructure","Asset and ownership verification","Technology partnerships","Compliance-aware infrastructure"]},{title:"Real-estate-backed credit",items:["Property-backed credit structures","Collateral verification","Digital lending infrastructure","Institutional and lending partnerships","Credit servicing infrastructure"]}].map(vertical=><article className="border-t-2 border-gold bg-white p-8" key={vertical.title}><h3 className="font-display text-3xl text-ink">{vertical.title}</h3><ul className="mt-6 space-y-4 text-ink-soft">{vertical.items.map(item=><li key={item}>{item}</li>)}</ul></article>)}</div><div className="mt-12 border-t border-navy/15 pt-8"><h3 className="font-display text-2xl">Emerging opportunities</h3><p className="mt-4 leading-relaxed text-ink-soft">Carbon credits, commodities, and natural resources are areas for exploration. Real estate tokenization and real-estate-backed credit remain the primary priorities. Education and partner coordination support readiness in each area.</p></div></div></section>
 
       <section aria-labelledby="mission-heading" className="bg-ivory py-24 sm:py-32 lg:py-40">
         <div className="container-x grid gap-12 lg:grid-cols-12">
@@ -241,7 +243,7 @@ export default function DigitalPage() {
       <RelationToGlobal current="digital">
         <p>
           Global Digital Access is the ecosystem’s infrastructure layer. It brings technical and
-          structural rigor to conversations that begin in Global Invitation and Global Capital
+          structural rigor to conversations that begin in GLOBAL Invitational and Global Capital
           Network, and to regional opportunities identified through Global South Access.
         </p>
       </RelationToGlobal>

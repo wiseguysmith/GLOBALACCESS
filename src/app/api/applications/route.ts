@@ -1,6 +1,2 @@
-import { handleSubmission } from "@/lib/submissions/handle";
-
-/** Receives Global Invitation requests from /invitation/apply. */
-export async function POST(request: Request) {
-  return handleSubmission(request, "application");
-}
+import { NextResponse } from "next/server";
+export async function POST() { return NextResponse.json({ error: "Applications are managed by Friendly Sky. Visit /invitation/registration for current pathways." }, { status: 503 }); }

@@ -1,3 +1,5 @@
+import { registrationHref } from "@/lib/registration/friendly-sky";
+import { eventDetails, ticketOptions, usd } from "@/config/event-offers";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Compass, Handshake, Users } from "lucide-react";
@@ -13,14 +15,14 @@ import { InvitationalCountdown } from "@/components/sections/InvitationalCountdo
 
 const sanAntonioInquiries = [
   {
-    title: "Golf Team",
-    description: "Email us with both golfers’ names. The event team will review your inquiry and share the next steps for applying. A team place is confirmed only after approval and full payment.",
-    action: "Ask about entering a team",
+    title: "Golf entry",
+    description: "Enter solo or with a teammate. Every golfer receives Summit admission. Optional hospitality is selected per golfer, subject to separate availability.",
+    action: "Explore golf entry",
   },
   {
-    title: "Summit Invitation",
-    description: "Tell us a little about your work and what interests you about the Summit. We’ll follow up with invitation details as they become available.",
-    action: "Email about a Summit invitation",
+    title: "Summit access",
+    description: "Explore the Basic Summit Pass for keynotes, panels, educational workshops, marketplace access, and general networking. Friendly Sky manages qualification and registration.",
+    action: "Explore Summit access",
   },
   {
     title: "Sponsorship",
@@ -42,10 +44,11 @@ export function SanAntonioInquirySection() {
         </h2>
         <p className="text-lede mt-4 max-w-2xl text-mist">
           The GLOBAL Invitational brings together founders, investors, family offices, finance
-          professionals, and business leaders in San Antonio. The gathering begins with two-person
-          team golf at Briggs Ranch on February 3, followed by the Future in Finance Summit, where
+          professionals, and business leaders in San Antonio. The gathering begins with a field of forty two-person
+          teams / eighty golfers at Briggs Ranch Golf Club on February 3, followed by the Future in Finance Summit, where
           participants explore practical developments in finance and cross-border business.
         </p>
+        <p className="mt-5 text-gold">{eventDetails.dates} · {eventDetails.location} · Golf from {usd(ticketOptions.solo.amount)} · Summit {usd(ticketOptions.summit.amount)}</p>
         <ArrowLink href={`/invitation/experiences/${flagship.slug}`} className="mt-4 text-white">
           Explore the Invitational
         </ArrowLink>
@@ -53,14 +56,14 @@ export function SanAntonioInquirySection() {
           <InvitationalCountdown />
         </div>
         <ButtonLink href="/invitation/registration" className="mt-6">Explore passes and golf entry</ButtonLink>
-        <p className="mt-8 text-sm font-medium text-gold">Inquiries open by email</p>
+        <p className="mt-8 text-sm font-medium text-gold">Golf, Summit & partnership pathways</p>
         <ul className="mt-3 grid gap-3 md:grid-cols-3">
           {sanAntonioInquiries.map(({ title, description, action }) => (
             <li key={title} className="flex flex-col border border-white/15 bg-midnight/45 p-5 sm:p-6">
               <h3 className="font-display text-xl text-white">{title}</h3>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-mist">{description}</p>
               <a
-                href={`mailto:${siteConfig.contactEmail}?subject=${encodeURIComponent(`GLOBAL Homepage | San Antonio 2027 | ${title}`)}`}
+                href={title === "Golf entry" ? registrationHref("solo") : title === "Summit access" ? registrationHref("summit") : "/invitation/inquire/sponsor"}
                 className="mt-4 inline-flex min-h-11 items-center gap-2 self-start text-sm font-medium text-gold underline-offset-4 hover:underline"
               >
                 {action}
@@ -70,7 +73,7 @@ export function SanAntonioInquirySection() {
           ))}
         </ul>
         <p className="mt-4 text-sm text-mist">
-          There&rsquo;s no payment to inquire. All three routes go to{" "}
+          Registration is managed by Friendly Sky. For general inquiries, email{" "}
           <a href={`mailto:${siteConfig.contactEmail}`} className="text-gold underline underline-offset-4">
             {siteConfig.contactEmail}
           </a>.
@@ -295,7 +298,7 @@ export function PhilosophySection() {
   );
 }
 
-/* ------------------------------------------------- Global Invitation feature */
+/* ------------------------------------------------- GLOBAL Invitational feature */
 
 export function InvitationFeatureSection() {
   const invitation = initiatives.invitation;
@@ -358,14 +361,13 @@ export function InvitationFeatureSection() {
         </div>
 
         <div className="mt-8 lg:col-span-5 lg:col-start-8 lg:mt-0 lg:self-center">
-          <Eyebrow tone="dark">Global Invitation</Eyebrow>
+          <Eyebrow tone="dark">GLOBAL Invitational</Eyebrow>
           <h2 id="invitation-feature-heading" className="text-headline mt-6 text-white">
             Access Begins With{" "}
             <span className="serif-accent text-gold">Connection.</span>
           </h2>
           <p className="text-lede mt-7 text-mist">
-            GLOBAL Invitational is our platform for curated gatherings, experiences, and relationships
-            platform — the place where people enter the GLOBAL ecosystem and where the most
+            GLOBAL Invitational is our flagship platform for curated gatherings, education, and relationships — the place where people enter the GLOBAL ecosystem and where the most
             valuable relationships begin.
           </p>
 
@@ -402,7 +404,7 @@ export function InvitationFeatureSection() {
               Explore San Antonio 2027
             </ButtonLink>
             <ButtonLink href="/invitation" variant="outline-dark" size="lg">
-              Discover Global Invitation
+              Discover GLOBAL Invitational
             </ButtonLink>
           </div>
         </div>
@@ -426,7 +428,7 @@ export function ConnectSection() {
       icon: Handshake,
       title: "Build a partnership",
       body: "For organizations interested in collaboration, event partnership, or working with a GLOBAL initiative.",
-      href: "/contact?topic=partnership",
+      href: "/partnerships",
       cta: "Start a conversation",
     },
     {

@@ -13,9 +13,9 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
 
 export const metadata = buildMetadata({
-  title: "Experiences — Global Invitation",
+  title: "Experiences — GLOBAL Invitational",
   description:
-    "Private gatherings, leadership forums, investor salons, and international summits from Global Invitation — including The Global Invitation in San Antonio, February 2027.",
+    "Private gatherings, leadership forums, investor salons, and international summits from GLOBAL Invitational — including GLOBAL Invitational in San Antonio, February 2027.",
   path: "/invitation/experiences",
 });
 
@@ -26,10 +26,10 @@ export default function ExperiencesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Global Invitation · Experiences"
+        eyebrow="GLOBAL Invitational · Experiences"
         breadcrumbs={[
           { label: "GLOBAL", href: "/" },
-          { label: "Global Invitation", href: "/invitation" },
+          { label: "GLOBAL Invitational", href: "/invitation" },
           { label: "Experiences" },
         ]}
         image={{
@@ -54,14 +54,14 @@ export default function ExperiencesPage() {
           </ButtonLink>
         }
       />
-      <SectionNav items={invitationNav} label="Global Invitation" />
+      <SectionNav items={invitationNav} label="GLOBAL Invitational" />
 
       <section aria-labelledby="flagship-heading" className="bg-ivory py-24 sm:py-32">
         <div className="container-x">
           <SectionHeading
             id="flagship-heading"
             eyebrow="Flagship gathering"
-            title="The Global Invitation — San Antonio, 2027."
+            title="GLOBAL Invitational — San Antonio, 2027."
             intro={
               <p>
                 Our first flagship gathering: two days on the course and in the room, bringing
@@ -162,7 +162,7 @@ export default function ExperiencesPage() {
         title="Help shape what we convene."
         body={
           <p>
-            Organizations interested in partnering on The Global Invitation or future experiences can
+            Organizations interested in partnering on GLOBAL Invitational or future experiences can
             start a conversation with our team.
           </p>
         }
@@ -180,7 +180,7 @@ export default function ExperiencesPage() {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "GLOBAL", path: "/" },
-          { name: "Global Invitation", path: "/invitation" },
+          { name: "GLOBAL Invitational", path: "/invitation" },
           { name: "Experiences", path: "/invitation/experiences" },
         ])}
       />

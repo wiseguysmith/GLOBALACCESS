@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { invitationNav, primaryCta, primaryNav } from "@/config/site";
+import { desktopNav, invitationNav, primaryCta, primaryNav } from "@/config/site";
 import { HeaderWordmark } from "@/components/ui/Wordmark";
 import { ButtonLink } from "@/components/ui/Button";
 import { NavLinks } from "@/components/navigation/NavLinks";
@@ -18,7 +18,7 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Primary" className="hidden xl:block">
-          <NavLinks items={primaryNav} />
+          <NavLinks items={desktopNav} />
         </nav>
 
         <div className="flex items-center gap-3">

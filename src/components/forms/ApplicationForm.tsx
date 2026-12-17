@@ -259,7 +259,7 @@ export function ApplicationForm({ enabled }: { enabled: boolean }) {
             required
             minLength={limits.longText.min}
             maxLength={limits.longText.max}
-            hint="What you hope to contribute to, and gain from, the Global Invitation community."
+            hint="What you hope to contribute to, and gain from, the GLOBAL Invitational community."
             value={values.reason}
             onChange={(v) => update("reason", v)}
             error={allErrors.reason}

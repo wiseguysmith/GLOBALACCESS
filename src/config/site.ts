@@ -16,7 +16,7 @@ export const siteConfig = {
   url: resolveSiteUrl(),
   tagline: "Bridging Worlds. Expanding Access.",
   description:
-    "GLOBAL is an international ecosystem connecting capital, technology, markets, and people to unlock meaningful opportunities across borders.",
+    "GLOBAL is an international ecosystem connecting capital, markets, and technology through strategic partnerships, financial innovation, and curated experiences.",
   locale: "en_US",
   /**
    * Social profiles render in the footer only when supplied.
@@ -31,14 +31,14 @@ export const siteConfig = {
 } as const;
 
 export const primaryNav: NavItem[] = [
-  { label: "About", href: "/about" },
-  { label: "Ecosystem", href: "/ecosystem" },
-  { label: "Invitation", href: "/invitation" },
-  { label: "South Access", href: "/south" },
-  { label: "Digital Access", href: "/digital" },
-  { label: "Capital Network", href: "/capital" },
-  { label: "Forum", href: "/forum" },
+ { label: "Home", href: "/" }, { label: "About GLOBAL", href: "/about" },
+ { label: "Ecosystem", href: "/ecosystem" }, { label: "GLOBAL Invitational", href: "/invitation" },
+ { label: "Global South Access", href: "/south" }, { label: "Global Digital Access", href: "/digital" },
+ { label: "Global Capital Network", href: "/capital" }, { label: "Partnerships", href: "/partnerships" },
+ { label: "Registration", href: "/invitation/registration" }, { label: "Global Forum", href: "/forum" },
+ { label: "Contact", href: "/contact" },
 ];
+export const desktopNav = primaryNav.filter(item => ["/about", "/ecosystem", "/invitation", "/partnerships"].includes(item.href));
 
 export const primaryCta: NavItem = { label: "Connect With GLOBAL", href: "/contact" };
 
@@ -47,7 +47,7 @@ export const invitationNav: NavItem[] = [
   { label: "San Antonio 2027", href: "/invitation/experiences/the-global-invitation-san-antonio-2027" },
   { label: "Experiences", href: "/invitation/experiences" },
   { label: "Opportunities", href: "/invitation/opportunities" },
-  { label: "Summit Invitation", href: "/invitation/inquire/summit" },
+  { label: "Registration", href: "/invitation/registration" },
 ];
 
 export const legalNav: NavItem[] = [

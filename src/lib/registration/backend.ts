@@ -52,7 +52,7 @@ export async function checkout(payment: Payment, team: Team) {
     client_reference_id: team.id,
     metadata: { team_id: team.id, payment_id: payment.id, kind: "golf" },
     payment_intent_data: { metadata: { team_id: team.id, payment_id: payment.id, kind: "golf" } },
-    line_items: [{ quantity: 1, price_data: { currency: "usd", unit_amount: payment.amount, product_data: { name: team.mode === "full" ? "GLOBAL Invitational — two-person golf team" : "GLOBAL Invitational — linked half-team payment", description: "San Antonio · February 3–4, 2027. Team confirmation requires $10,000 total. Includes two Summit admissions and golfer VIP experiences upon full team confirmation." } } }],
+    line_items: [{ quantity: 1, price_data: { currency: "usd", unit_amount: payment.amount, product_data: { name: team.mode === "full" ? "GLOBAL Invitational — two-person golf team" : "GLOBAL Invitational — linked half-team payment", description: "San Antonio · February 3–4, 2027. Legacy transaction reference only. New applications and payments are managed by Friendly Sky." } } }],
     expires_at: Math.floor(new Date(team.expires_at).getTime() / 1000),
     success_url: `${origin}/invitation/registration/return`, cancel_url: `${origin}/invitation/registration/return?canceled=1`,
   }, { idempotencyKey: `golf-checkout-${payment.id}` });

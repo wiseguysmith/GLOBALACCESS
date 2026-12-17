@@ -1,0 +1,43 @@
+# Institutional platform and event update
+
+## Public offer and architecture
+- Existing Next.js routes, components, imagery, premium typography, logo, navy/gold palette, responsive behavior, and motion are retained.
+- Homepage: exact GLOBAL positioning; flagship San Antonio event below hero; four objectives; five initiatives; active Latin America/Africa and Southeast Asia expansion; strategic partnerships and visitor pathways.
+- Public offer source: src/config/event-offers.ts. USD cents: solo 400000, solo + hospitality 500000, team 800000, per-golfer hospitality 100000, Basic Summit 49900, annual GCN 120000. Team totals: 800000/900000/1000000 for 0/1/2 upgrades. Every golf entrant receives Summit admission.
+- Hospitality availability is separate from the 40-team/80-golfer capacity. The illustrative selector saves nothing and creates no hold, application, order, payment, or inventory record.
+- GCN is a 12-month professional relationship network with four summits beginning with San Antonio; private rooms, discussions, VIP networking, introductions, matchmaking, and ongoing community. Golf/hospitality are separate. No investment or capital outcomes promised.
+- New /partnerships page distinguishes ecosystem collaboration from event sponsorship. Inquiry pages add speaker, media, exhibitor, and affiliate routes; Finance Street is explicitly planned.
+- GDA adds tokenization and real-estate-backed credit development verticals while retaining readiness and regulated-activity notices. GSA updates Africa to active without project/country disclosures.
+
+## Friendly Sky configuration required
+No verified Friendly Sky production pathways were found in the checked-out repository. Do not invent them. Supply organizer-verified public HTTPS destinations in hosting configuration:
+- FRIENDLY_SKY_SOLO_URL
+- FRIENDLY_SKY_SOLO_HOSPITALITY_URL
+- FRIENDLY_SKY_TEAM_URL
+- FRIENDLY_SKY_SUMMIT_URL
+- FRIENDLY_SKY_MEMBERSHIP_URL
+
+The team destination must allow separate hospitality selections for each golfer. Confirm provider ownership, products, inclusions, qualification instructions, availability handling, and approved terms before configuring. No keys are needed in public links. This implementation uses normal outbound navigation to the verified white-label pathway; no iframe, new checkout, or CSP relaxation is introduced. If embedded delivery under a specific GLOBAL subdomain is required, supply the verified hostname/provider instructions first.
+
+Until configured, pages clearly state online registration is unavailable and offer email inquiry to the repository's existing public contact (siteConfig.contactEmail). An email inquiry does not reserve admission. Existing inquiry forms appear only when their verified delivery infrastructure is configured. Partnership email drafts request the suggested identity, professional, organization, country, interest, and objectives fields.
+
+## Retired website transaction flow
+- /api/event/pay, /api/event/teams, and /api/applications refuse new independent ticketing/application creation.
+- /api/event/leads refuses golf/Summit participant applications even when legacy service credentials exist.
+- Admin participant approval is disabled; environment settings cannot reopen the old checkout.
+- Old payment URLs show provider guidance. The local payment/refund simulator is retired.
+- Historical database records, original monetary obligations, and webhook reconciliation remain intact. They are not the current price catalogue. No destructive database migration is included.
+- Obsolete payment/admission-invitation emails are suppressed; historical reconciliation and payment-status support remain available.
+
+## Deferred or approval-dependent
+- Production Friendly Sky URLs and exact provider instructions.
+- Hospitality allocation, accommodation dates/terms, availability source, and fulfillment details.
+- Final Summit venue, tournament format, handicaps, scoring, and official rules.
+- Final cancellation/refund/transfer terms; no invented review SLA or split-payment deadline.
+- Future summit dates and destinations, confirmed speakers/exhibitors/partners, media guests, outlets, broadcasts, and distribution.
+- Customized partnership deliverables/pricing and affiliate contract terms.
+- Charitable amount/rules stay behind the existing funding/approval gate; no award structure is changed.
+- No spectator pass, leadership profiles, confidential projects, or Forum redesign.
+
+## Validation
+Record final test/build and responsive review results in the delivery summary. No live test lead, application, payment, or external message is submitted as part of verification.

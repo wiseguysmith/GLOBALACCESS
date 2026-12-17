@@ -18,7 +18,7 @@ const gsa = initiatives.south;
 export const metadata = buildMetadata({
   title: "Global South Access (GSA) — Connecting Markets",
   description:
-    "Global South Access builds pathways between international relationships, strategic partners, and opportunities across Global South markets — beginning with Latin America.",
+    "Global South Access builds pathways between international relationships, strategic partners, and opportunities across Global South markets — with active engagements in Latin America and Africa, and prospective expansion in Southeast Asia.",
   path: "/south",
 });
 
@@ -33,28 +33,31 @@ const focusAreas = [
 
 const sectors = [
   "Real estate and hospitality",
-  "Agriculture and food systems",
-  "Energy transition",
+  "Agriculture",
+  "Financial infrastructure",
+  "Energy",
   "Logistics and trade",
   "Tourism",
   "Digital infrastructure",
-  "Natural capital and conservation",
+  "Natural resources",
+  "Technology",
+  "Economic development",
 ];
 
 const regions = [
   {
     name: "Latin America",
-    status: "Initial emphasis",
-    body: "Where GLOBAL’s relationships and regional understanding are strongest today, and where Global South Access begins.",
+    status: "Active region",
+    body: "Active regional relationships supporting market access, economic development, and cross-border collaboration.",
   },
   {
     name: "Africa",
-    status: "Longer-term outlook",
-    body: "A future focus, to be approached through partnership and local expertise as relationships develop.",
+    status: "Active region",
+    body: "GLOBAL has established projects within the African market. Confidential project details, counterparties, and countries of operation are not publicly disclosed.",
   },
   {
     name: "Southeast Asia",
-    status: "Longer-term outlook",
+    status: "Expansion region",
     body: "A future focus, explored with the same discipline: understanding first, connection second.",
   },
 ];
@@ -86,7 +89,7 @@ export default function SouthPage() {
         lede={
           <p>
             Building pathways between international relationships, strategic partners, and
-            opportunities across Global South markets — beginning with Latin America.
+            opportunities across Global South markets — with active engagements in Latin America and Africa, and prospective expansion in Southeast Asia.
           </p>
         }
         actions={
@@ -139,7 +142,7 @@ export default function SouthPage() {
             id="regions-heading"
             tone="dark"
             accent={gsa.theme.accent}
-            eyebrow="Geographic outlook"
+            eyebrow="International presence"
             title="Starting where relationships already exist."
             intro={
               <p>
@@ -210,8 +213,7 @@ export default function SouthPage() {
               Sectors of interest.
             </h2>
             <p className="text-lede mt-6 text-ink-soft">
-              These are areas where we see meaningful potential for cross-border collaboration. They
-              describe our interests, not a portfolio of active projects.
+              These sectors guide cross-border collaboration and education. Active regional engagement is distinct from prospective target countries or a public project portfolio. Specific project details remain confidential.
             </p>
             <ul className="mt-8 flex flex-wrap gap-2.5">
               {sectors.map((s) => (
@@ -253,7 +255,7 @@ export default function SouthPage() {
       <RelationToGlobal current="south">
         <p>
           Global South Access gives the GLOBAL ecosystem its regional depth. It draws on
-          relationships formed through Global Invitation, informs the perspectives published in
+          relationships formed through GLOBAL Invitational, informs the perspectives published in
           Global Forum, and works alongside Global Capital Network and Global Digital Access where
           regional opportunities call for capital relationships or digital infrastructure.
         </p>
@@ -276,7 +278,7 @@ export default function SouthPage() {
               Start a conversation
             </ButtonLink>
             <ButtonLink href="/invitation" variant="outline-dark" size="lg">
-              Discover Global Invitation
+              Discover GLOBAL Invitational
             </ButtonLink>
           </>
         }

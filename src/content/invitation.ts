@@ -8,10 +8,10 @@ export const pillars: {
   image: ImageAsset;
 }[] = [
   {
-    title: "Membership",
+    title: "Global Capital Network",
     kicker: "A curated international network",
     body: "A carefully selected community of entrepreneurs, innovators, investors, institutional representatives, founders, and strategic partners.",
-    href: "/invitation/membership",
+    href: "/capital",
     image: {
       src: "/images/restaurant.webp",
       alt: "A quiet, elegantly furnished dining room with dark wood and soft lighting",
@@ -69,7 +69,7 @@ export const audiences = [
 export const journeySteps = [
   {
     title: "Discover",
-    body: "Learn about Global Invitation, its principles, and the experiences it convenes.",
+    body: "Learn about GLOBAL Invitational, its principles, and the experiences it convenes.",
   },
   {
     title: "Request an Invitation",

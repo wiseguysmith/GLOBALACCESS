@@ -68,7 +68,7 @@ export function MobileNav({
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls="mobile-navigation"
-        className="inline-flex min-h-11 items-center gap-2.5 rounded-full border border-white/20 px-4 text-sm font-medium text-white transition-colors hover:border-white/50 xl:hidden"
+        className="inline-flex min-h-11 items-center gap-2.5 rounded-full border border-white/20 px-4 text-sm font-medium text-white transition-colors hover:border-white/50 "
       >
         <span>Menu</span>
         <Menu aria-hidden="true" className="size-4" strokeWidth={1.75} />
@@ -132,7 +132,7 @@ export function MobileNav({
 
           <div className="mt-10 grid gap-8 sm:grid-cols-2">
             <div>
-              <p className="eyebrow mb-4 text-gold">Global Invitation</p>
+              <p className="eyebrow mb-4 text-gold">GLOBAL Invitational</p>
               <ul className="space-y-1">
                 {secondary.map((item) => (
                   <li key={item.href}>

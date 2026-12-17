@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import { Check, Minus } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
 import { ButtonLink, ArrowLink } from "@/components/ui/Button";
@@ -13,13 +14,13 @@ import { JsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
 export const metadata = buildMetadata({
   title: "About GLOBAL",
   description:
-    "GLOBAL is an emerging international ecosystem facilitating relationships, market access, collaboration, and cross-border opportunity — guided by a risk-first philosophy.",
+    siteConfig.description,
   path: "/about",
 });
 
 const is = [
   "A relationship-led ecosystem connecting people, markets, capital, and technology across borders",
-  "A curated community, convened through Global Invitation",
+  "A curated community, convened through GLOBAL Invitational",
   "A coordinator of conversations, introductions, and collaboration",
   "An editorial voice on markets, innovation, and development",
 ];
@@ -48,8 +49,7 @@ export default function AboutPage() {
         }
         lede={
           <p>
-            GLOBAL exists to facilitate the relationships, access, and collaboration that meaningful
-            cross-border opportunity depends on — carefully, transparently, and over the long term.
+            {siteConfig.description}
           </p>
         }
       />
@@ -94,7 +94,7 @@ export default function AboutPage() {
           <div className="text-lede space-y-5 text-ink-soft lg:col-span-7 lg:col-start-6">
             <p>
               GLOBAL is an emerging ecosystem. We are building our community, our relationships, and
-              our initiatives step by step — beginning with Global Invitation and our first flagship
+              our initiatives step by step — beginning with GLOBAL Invitational and our first flagship
               gathering.
             </p>
             <p>
@@ -178,7 +178,7 @@ export default function AboutPage() {
               Connect With GLOBAL
             </ButtonLink>
             <ButtonLink href="/invitation" variant="outline-dark" size="lg">
-              Discover Global Invitation
+              Discover GLOBAL Invitational
             </ButtonLink>
           </>
         }

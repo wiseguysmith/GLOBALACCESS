@@ -41,7 +41,7 @@ export default function TermsPage() {
 
       <h2>3. Membership and participation</h2>
       <p>
-        Requesting an invitation does not guarantee acceptance. Membership in Global Invitation, and
+        Requesting an invitation does not guarantee acceptance. Membership in Global Capital Network, and
         participation in any GLOBAL experience or initiative, is at our discretion and subject to
         separate terms communicated to approved members. Membership or participation does not imply
         or guarantee access to any investment, transaction, financial product, introduction, or

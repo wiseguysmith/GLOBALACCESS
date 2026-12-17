@@ -1,21 +1,18 @@
+import { ObjectivesSection, InternationalPresenceSection, StrategicPartnershipSection } from "@/components/sections/home/InstitutionalSections";
 import { buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageHero } from "@/components/sections/PageHero";
 import {
-  BridgingWorldsSection,
   ConnectSection,
   EcosystemSection,
   SanAntonioInquirySection,
-  InvitationFeatureSection,
-  PhilosophySection,
 } from "@/components/sections/home/HomeSections";
 
 export const metadata = {
   ...buildMetadata({
     title: `${siteConfig.name} — ${siteConfig.tagline}`,
-    description:
-      "GLOBAL connects capital, technology, markets, and people to unlock meaningful opportunities across borders — through Global Invitation, Global South Access, Global Digital Access, Global Capital Network, and Global Forum.",
+    description: siteConfig.description,
     path: "/",
   }),
   title: { absolute: `${siteConfig.name} — ${siteConfig.tagline}` },
@@ -40,12 +37,7 @@ export default function HomePage() {
           </>
         }
         lede={
-          <p>
-            Doing business across borders means navigating unfamiliar markets and knowing who to turn to.
-            GLOBAL brings company leaders, capital providers, and regional experts together to exchange
-            practical knowledge, meet potential partners, and build relationships that help them expand
-            into new markets.
-          </p>
+          <p>{siteConfig.description}</p>
         }
         actions={
           <>
@@ -59,10 +51,10 @@ export default function HomePage() {
         }
       />
       <SanAntonioInquirySection />
+      <ObjectivesSection />
       <EcosystemSection />
-      <BridgingWorldsSection />
-      <PhilosophySection />
-      <InvitationFeatureSection />
+      <InternationalPresenceSection />
+      <StrategicPartnershipSection />
       <ConnectSection />
     </>
   );

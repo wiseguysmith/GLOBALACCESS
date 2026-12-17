@@ -49,9 +49,9 @@ export default async function EventPage({ params }: PageProps<"/invitation/exper
     <>
       <PageHero
         size="full"
-        eyebrow={`Global Invitation · ${event.format}`}
+        eyebrow={`GLOBAL Invitational · ${event.format}`}
         breadcrumbs={[
-          { label: "Global Invitation", href: "/invitation" },
+          { label: "GLOBAL Invitational", href: "/invitation" },
           { label: "Experiences", href: "/invitation/experiences" },
           { label: event.title },
         ]}
@@ -97,7 +97,7 @@ export default async function EventPage({ params }: PageProps<"/invitation/exper
           <EventBadges event={event} tone="dark" />
         </div>
       </PageHero>
-      <SectionNav items={invitationNav} label="Global Invitation" />
+      <SectionNav items={invitationNav} label="GLOBAL Invitational" />
 
       {event.highlights?.length ? (
         <section aria-label="At a glance" className="border-b border-navy/10 bg-ivory">
@@ -247,7 +247,7 @@ export default async function EventPage({ params }: PageProps<"/invitation/exper
             <SectionHeading
               id="partners-heading"
               eyebrow="Partnership"
-              title="Partner with The Global Invitation."
+              title="Partner with GLOBAL Invitational."
               intro={
                 <p>
                   A limited number of partnership roles are available. Partnership details are shared
@@ -308,7 +308,7 @@ export default async function EventPage({ params }: PageProps<"/invitation/exper
 
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Global Invitation", path: "/invitation" },
+          { name: "GLOBAL Invitational", path: "/invitation" },
           { name: "Experiences", path: "/invitation/experiences" },
           { name: event.title, path },
         ])}

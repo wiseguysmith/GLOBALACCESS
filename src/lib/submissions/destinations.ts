@@ -136,7 +136,7 @@ function emailDestination(): Destination | null {
     async send(record) {
       const heading =
         record.kind === "application"
-          ? "New Global Invitation request"
+          ? "New GLOBAL Invitational request"
           : "New inquiry via globalaccess.live";
       const lines = Object.entries(record)
         .filter(([key, value]) => key !== "kind" && key !== "consent" && value !== null && value !== "")

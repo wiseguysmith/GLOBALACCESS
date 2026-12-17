@@ -363,3 +363,18 @@ body:has(.event-utility-page) .site-header { background: #101e30; }
   color: var(--color-ink);
   font-weight: 600;
 }
+
+/* Shared event offers and institutional pathways. */
+.offer-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:1.25rem; }
+.offer-card { display:flex; flex-direction:column; padding:2rem; border:1px solid #101e3026; background:#fff; color:#142822; scroll-margin-top:calc(var(--header-h) + 2rem); }
+.offer-card h3 { font-family:Georgia,serif; font-size:1.8rem; line-height:1.15; margin:1rem 0; }
+.offer-card > p:not(.eyebrow) { line-height:1.8; }
+.offer-card .offer-price { font-size:2.5rem; color:#735b2c; margin-bottom:1rem; }
+.offer-price span { font:400 .9rem sans-serif; color:#54605b; }
+.offer-card ul { padding-left:1.2rem; list-style:disc; margin:1.25rem 0; flex:1; }
+.offer-card li { padding-block:.3rem; line-height:1.7; }
+.offer-card .offer-note { font-size:.875rem; color:#54605b; margin-top:1rem; }
+.offer-provider { background:#101e30; color:#fff; padding:2rem; margin-top:2rem; }
+.offer-provider h3 { font:400 1.8rem Georgia,serif; }
+.offer-provider p { color:#d4d9dd; margin-top:1rem; line-height:1.8; max-width:70rem; }
+.offer-provider a { display:inline-block; margin-top:1rem; color:#decaa7; text-decoration:underline; text-underline-offset:4px; }

@@ -7,6 +7,8 @@ import { ArrowLink } from "@/components/ui/Button";
 const organizationLinks = [
   { label: "About", href: "/about" },
   { label: "Ecosystem", href: "/ecosystem" },
+  { label: "Partnerships", href: "/partnerships" },
+  { label: "Registration", href: "/invitation/registration" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -66,7 +68,7 @@ export function SiteFooter() {
               title="Ecosystem"
               links={initiativeList.map((i) => ({ label: i.name, href: i.href }))}
             />
-            <FooterColumn title="Invitation" links={invitationNav.slice(1)} />
+            <FooterColumn title="Invitational" links={invitationNav.slice(1)} />
             <FooterColumn title="Organization" links={organizationLinks} />
             <FooterColumn
               title={siteConfig.social.length ? "Follow" : "Legal"}

@@ -14,13 +14,13 @@ import { JsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
 export const metadata = buildMetadata({
   title: "The GLOBAL Ecosystem",
   description:
-    "Five connected initiatives — Global Invitation, Global South Access, Global Digital Access, Global Capital Network, and Global Forum — sharing one philosophy and one set of standards.",
+    "Five connected initiatives — GLOBAL Invitational, Global South Access, Global Digital Access, Global Capital Network, and Global Forum — sharing one philosophy and one set of standards.",
   path: "/ecosystem",
 });
 
 const flow = [
   { title: "Ideas", body: "Global Forum frames the questions and shares perspective." },
-  { title: "Connection", body: "Global Invitation brings people together and builds trust." },
+  { title: "Connection", body: "GLOBAL Invitational brings people together and builds trust." },
   { title: "Focus", body: "South Access, Digital Access, and Capital Network give relationships direction." },
   { title: "Collaboration", body: "Aligned parties work together — with qualified specialists where required." },
 ];
@@ -147,7 +147,7 @@ export default function EcosystemPage() {
             Access Begins With <span className="serif-accent text-gold">Connection.</span>
           </>
         }
-        body={<p>For most people, the ecosystem begins with Global Invitation.</p>}
+        body={<p>For most people, the ecosystem begins with GLOBAL Invitational.</p>}
         actions={
           <>
             <ButtonLink href="/invitation/apply" size="lg">

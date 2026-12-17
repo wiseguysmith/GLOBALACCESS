@@ -11,7 +11,7 @@ export const initiatives: Record<InitiativeId, Initiative> = {
     kicker: "Flagship platform",
     index: "01",
     name: "GLOBAL Invitational",
-    navLabel: "Invitation",
+    navLabel: "Invitational",
     tagline: "Access Begins With Connection.",
     summary:
       "A recurring international series connecting people, capital, and markets through curated experiences and considered introductions.",
@@ -34,9 +34,9 @@ export const initiatives: Record<InitiativeId, Initiative> = {
     abbreviation: "GSA",
     tagline: "Connecting Markets. Unlocking Potential.",
     summary:
-      "Building pathways between international relationships, strategic partners, and opportunities across Global South markets — beginning with Latin America.",
+      "Active engagements in Latin America and Africa, with Southeast Asia as an expansion region, connecting regional expertise with international collaboration and economic development.",
     description:
-      "Global South Access focuses on market access, regional partnerships, and cross-border collaboration, with an initial emphasis on Latin America and a longer-term outlook toward Africa and Southeast Asia.",
+      "Global South Access supports market access, economic development, education, and regional partnerships across active Latin American and African engagements, with prospective expansion in Southeast Asia.",
     role: "The markets layer — regional understanding, partnerships, and cross-border pathways.",
     href: "/south",
     image: {
@@ -54,9 +54,9 @@ export const initiatives: Record<InitiativeId, Initiative> = {
     abbreviation: "GDA",
     tagline: "Connecting Physical Value to Digital Infrastructure.",
     summary:
-      "Exploring and coordinating the responsible digital transformation of real-world assets, from tokenization readiness to supporting infrastructure.",
+      "Infrastructure development and coordination focused on asset tokenization and real-estate-backed credit, supported by specialist technology, legal, and institutional partnerships.",
     description:
-      "Global Digital Access examines how real-world assets can move onto digital infrastructure responsibly — with legal clarity, data integrity, and compliance-aware technology at the foundation.",
+      "Global Digital Access coordinates asset tokenization readiness and real-estate-backed credit infrastructure, with verification, compliance-aware design, technology partnerships, and education at the foundation.",
     role: "The infrastructure layer — readiness, technology partnerships, and interoperability.",
     href: "/digital",
     image: {
@@ -74,7 +74,7 @@ export const initiatives: Record<InitiativeId, Initiative> = {
     abbreviation: "GCN",
     tagline: "Where Capital Relationships Begin.",
     summary:
-      "A relationship network of family offices, institutional investors, financial professionals, and strategic capital partners.",
+      "A 12-month professional relationship network with four summits, personalized introductions, curated matchmaking, private networking, and continuing community access.",
     description:
       "Global Capital Network develops long-term relationships across traditional and digital finance, centered on discretion, alignment, and qualified introductions.",
     role: "The relationship layer — institutional dialogue across traditional and digital finance.",

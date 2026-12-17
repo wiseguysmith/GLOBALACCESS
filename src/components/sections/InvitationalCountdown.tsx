@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { eventDetails } from "@/config/event-offers";
 import { SAN_ANTONIO_EVENT_DAY } from "@/config/invitational";
 
 const eventDay = Date.parse(SAN_ANTONIO_EVENT_DAY);
@@ -30,8 +31,8 @@ export function InvitationalCountdown() {
     <div className="grid gap-4 rounded-sm border border-gold/30 bg-linear-to-br from-navy to-midnight p-4 text-white sm:p-6 lg:grid-cols-[1fr_2fr] lg:items-center">
       <div>
         <p className="eyebrow text-gold">{secondsLeft === 0 ? "Invitational date" : "Countdown to the Invitational"}</p>
-        <time dateTime="2027-02-03" className="mt-2 block text-sm text-white/80">
-          February 3, 2027 · San Antonio
+        <time dateTime={eventDetails.golfIso} className="mt-2 block text-sm text-white/80">
+          {eventDetails.golfDate} · {eventDetails.location}
         </time>
       </div>
       {secondsLeft !== 0 && (

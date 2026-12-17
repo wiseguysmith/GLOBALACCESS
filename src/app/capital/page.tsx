@@ -1,3 +1,5 @@
+import { EventOffers, MembershipComparison } from "@/components/sections/EventOffers";
+import { membershipBenefits, ticketOptions, usd } from "@/config/event-offers";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -71,8 +73,8 @@ export default function CapitalPage() {
         }
         actions={
           <>
-            <ButtonLink href="/contact?topic=capital" variant="light" size="lg">
-              Begin a conversation
+            <ButtonLink href="/invitation/registration#gcn" variant="light" size="lg">
+              Explore membership
             </ButtonLink>
             <ButtonLink href="#principles" variant="outline-dark" size="lg" icon="none">
               Our principles
@@ -80,6 +82,8 @@ export default function CapitalPage() {
           </>
         }
       />
+
+      <section id="membership" className="bg-paper py-24"><div className="container-x"><p className="eyebrow text-gold-ink">12-month professional relationship network</p><h2 className="text-headline mt-5">{usd(ticketOptions.gcn.amount)} per year.<br/><span className="serif-accent text-gold-ink">Connection throughout the year.</span></h2><p className="text-lede mt-8 max-w-3xl">Membership is separate from individual event admission. Begin with San Antonio and access four summits, alongside a continuing community of professional relationships. Future summit dates and locations will be announced when confirmed.</p><ul className="my-10 grid gap-4 sm:grid-cols-2">{membershipBenefits.map(benefit=><li className="border-t border-navy/15 pt-4" key={benefit}>{benefit}</li>)}</ul><MembershipComparison/><div className="mt-12"><EventOffers products={["gcn"]}/></div><p className="mt-8 text-sm leading-relaxed text-slate">Membership does not guarantee investment opportunities, fundraising outcomes, transactions, or capital access. Golf entry and hospitality are separate. Availability and access to individual experiences are subject to the applicable arrangements.</p></div></section>
 
       <section aria-labelledby="mission-heading" className="bg-ivory py-24 sm:py-32 lg:py-40">
         <div className="container-x grid gap-12 lg:grid-cols-12">
@@ -219,7 +223,7 @@ export default function CapitalPage() {
                   {flagship.title} — {flagship.location}
                 </h2>
                 <p className="mt-4 leading-relaxed text-mist">
-                  GCN relationships come together in person at Global Invitation experiences,
+                  GCN relationships come together in person at GLOBAL Invitational experiences,
                   including our flagship gathering in February 2027.
                 </p>
                 <span className="mt-8 inline-flex items-center gap-2 text-sm font-medium">
@@ -242,7 +246,7 @@ export default function CapitalPage() {
       <RelationToGlobal current="capital">
         <p>
           Global Capital Network is the ecosystem’s relationship layer for capital. It connects with
-          Global Invitation for in-person gatherings, with Global South Access and Global Digital
+          GLOBAL Invitational for in-person gatherings, with Global South Access and Global Digital
           Access for regional and infrastructure perspective, and with Global Forum for shared
           thinking on markets.
         </p>

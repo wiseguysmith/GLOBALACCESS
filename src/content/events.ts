@@ -1,8 +1,9 @@
+import { eventDetails, ticketOptions, usd } from "@/config/event-offers";
 import type { GlobalEvent } from "@/types";
 import { summitPillars } from "./summit";
 
 /**
- * Event registry for Global Invitation experiences.
+ * Event registry for GLOBAL Invitational experiences.
  *
  * Publishing rule: only events with `verification: "verified"` render in
  * production. "sample" entries exist to exercise the layout in development
@@ -15,15 +16,15 @@ const events: GlobalEvent[] = [
     title: "GLOBAL Invitational — San Antonio 2027",
     format: "Flagship Gathering",
     tagline: "Where Capital Meets Opportunity",
-    location: "San Antonio, Texas",
+    location: eventDetails.location,
     venue: "Golf day at Briggs Ranch Golf Club",
-    dateLabel: "February 3–4, 2027",
-    startDate: "2027-02-03",
-    endDate: "2027-02-04",
+    dateLabel: eventDetails.dates,
+    startDate: eventDetails.golfIso,
+    endDate: eventDetails.summitIso,
     summary:
-      "Golf at Briggs Ranch on February 3. The Future in Finance Summit in San Antonio on February 4. A $10,000 two-person golf team includes two Summit admissions upon full payment. Team participation is subject to review and acceptance.",
+      `Golf at Briggs Ranch on February 3. The Future in Finance Summit on February 4. Solo golf ${usd(ticketOptions.solo.amount)}; two-person teams ${usd(ticketOptions.team.amount)}. All golf entrants receive Summit admission. Hospitality is optional per golfer.`,
     description: [
-      "The Global Invitation is the flagship gathering of the Global Invitation community: two days in San Antonio designed around considered conversation rather than crowded exhibition halls.",
+      "GLOBAL Invitational is the flagship gathering of the GLOBAL Invitational community: two days in San Antonio bringing competitive golf together with financial education, professional connections, and an exhibitor marketplace.",
       "Day one brings a selective field of 40 two-person teams to Briggs Ranch for competitive golf. Day two is planned around finance keynotes, panels, educational workshops, a marketplace, and an evening reception. Session timings, speakers, and the Summit venue remain subject to confirmation.",
       "Participation is curated and by invitation. The program, speakers, and summit-day venue will be announced as they are confirmed.",
     ],
@@ -40,9 +41,9 @@ const events: GlobalEvent[] = [
     },
     highlights: [
       { label: "Format", value: "Two days", note: "Golf, then summit" },
-      { label: "Team price", value: "$10,000", note: "Two golfers · both days" },
+      { label: "Team entry", value: usd(ticketOptions.team.amount), note: "Two golfers · hospitality optional" },
       { label: "Golf field", value: "40 teams", note: "80 players, curated pairings" },
-      { label: "Registration", value: "Subject to approval", note: "Apply for a team place" },
+      { label: "Registration", value: "Subject to approval", note: "Solo or team entry through Friendly Sky" },
     ],
     agenda: [
       {
@@ -50,7 +51,7 @@ const events: GlobalEvent[] = [
         title: "The Invitational",
         items: [
           "18-hole golf at Briggs Ranch Golf Club for up to 40 two-person teams",
-          "Team application review before acceptance and payment",
+          "Applications, participant qualification, and registration managed by Friendly Sky",
           "Food, beverages, and on-course hospitality subject to final contracts",
           "Competition format and official rules to be announced",
           "Charitable program subject to approved funding and rules",

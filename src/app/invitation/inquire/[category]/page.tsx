@@ -1,18 +1,25 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { categories, leadLabels, type LeadCategory } from "@/lib/registration/leads";
 import { EventLeadForm } from "@/components/forms/EventLeadForm";
+import { EventOffers } from "@/components/sections/EventOffers";
 import { SAN_ANTONIO_PATH } from "@/config/invitational";
+import { siteConfig } from "@/config/site";
 import { buildMetadata } from "@/lib/seo";
-import Link from "next/link";
 import { leadDeliveryReady } from "@/lib/registration/lead-readiness";
-export const dynamic = "force-dynamic";
-export async function generateMetadata({ params }: { params: Promise<{ category: string }> }) {
-  const { category } = await params;
-  return buildMetadata({ title: leadLabels[category as LeadCategory] ?? "Event inquiry", description: "Connect with the GLOBAL Invitational event team.", path: `/invitation/inquire/${category}` });
-}
-export default async function InquiryPage({ params }: { params: Promise<{ category: string }> }) {
-  const { category } = await params; if (!categories.includes(category as LeadCategory)) notFound();
-  const kind = category as LeadCategory;
-  const enabled = leadDeliveryReady() && (kind !== "golf" || process.env.EVENT_GOLF_APPLICATIONS_ENABLED === "true");
-  return <div className="invitational-page"><section className="event-section event-utility-page"><div className="container-x max-w-4xl"><Link href={SAN_ANTONIO_PATH} className="text-sm underline">← Back to San Antonio 2027</Link><p className="eyebrow text-gold-ink mt-12">GLOBAL Invitational</p><h1 className="event-heading mt-6 mb-10">{leadLabels[kind]}</h1><EventLeadForm category={kind} enabled={enabled}/></div></section></div>;
-}
+export const dynamic="force-dynamic";
+const additional: Record<string,{title:string;description:string;details:string[]}>={
+ speaker:{title:"Speaking opportunities",description:"Propose an educational contribution to the Future in Finance Summit. Selection, session format, and any terms are confirmed separately; an inquiry does not secure a speaking role.",details:["Keynote speaker","Panelist","Workshop facilitator","Moderator"]},
+ media:{title:"Media & Finance Street",description:"Explore media partnerships, broadcasting proposals, podcast guest opportunities, and interviews. Finance Street is the event’s planned podcast and interview initiative. Outlets, guests, recording arrangements, and distribution will be announced only when confirmed.",details:["Podcast guest","Media partner","Interview proposal","Broadcasting collaboration"]},
+ affiliate:{title:"Promotional & affiliate partnerships",description:"Explore promoting the GLOBAL Invitational to a relevant audience. Participation is reviewed and agreed separately. Commission rates, payout terms, and contractual details are not publicly offered.",details:["Audience and channels","Organization or platform","Promotional approach"]},
+ exhibitor:{title:"Marketplace & exhibitor opportunities",description:"Discuss marketplace participation and opportunities to introduce relevant products, services, and expertise. Space, placement, admission, pricing, and deliverables are agreed separately; no booth inventory is promised.",details:["Products or services","Audience relevance","Exhibition requirements"]},
+};
+const commercialDescriptions: Record<string,string> = {
+ sponsor:"Explore brand exposure, hospitality activations, educational program sponsorship, marketplace participation, and media collaboration for San Antonio 2027. Align your organization with relevant professional conversations. Customized pricing, availability, deliverables, speaking roles, and exclusivity are agreed privately; no placement is guaranteed.",
+ vendor:"Discuss products and services that can support the golf event or Summit experience. Marketplace exhibiting has its own inquiry pathway. Scope, admission, requirements, and commercial terms are reviewed separately.",
+ general:"Questions about passes, accessibility, hospitality, or the event? Contact the team. Participant applications, qualification, payment, and admission confirmation are managed by Friendly Sky.",
+ future:"Stay in touch about future editions. Locations and dates will be announced when confirmed. An inquiry does not reserve admission or commit you to a purchase.",
+};
+function titleFor(category:string){return additional[category]?.title??(category==="golf"?"Golf entry":category==="summit"?"Basic Summit Pass":leadLabels[category as LeadCategory]);}
+export async function generateMetadata({params}:{params:Promise<{category:string}>}){const {category}=await params;return buildMetadata({title:titleFor(category)??"Event inquiry",description:"Connect with the GLOBAL Invitational event team.",path:`/invitation/inquire/${category}`});}
+export default async function InquiryPage({params}:{params:Promise<{category:string}>}){const {category}=await params; if(!categories.includes(category as LeadCategory)&&!additional[category])notFound();const extra=additional[category];const registration=category==="golf"||category==="summit";const enabled=!registration&&!extra&&leadDeliveryReady(); const subject=`GLOBAL Invitational | San Antonio 2027 | ${titleFor(category)}`;return <div className="invitational-page"><section className="event-section event-utility-page"><div className="container-x"><Link href={SAN_ANTONIO_PATH} className="text-sm underline">Back to San Antonio 2027</Link><p className="eyebrow text-gold-ink mt-12">GLOBAL Invitational</p><h1 className="event-heading mt-6 mb-10">{titleFor(category)}</h1>{registration?<EventOffers products={category==="golf"?["solo","soloHospitality","team"]:["summit"]}/>:<>{commercialDescriptions[category]&&<p className="text-lede max-w-3xl">{commercialDescriptions[category]}</p>}{extra&&<><p className="text-lede max-w-3xl">{extra.description}</p><ul className="mt-6 flex flex-wrap gap-3">{extra.details.map(item=><li className="border border-navy/20 px-4 py-3" key={item}>{item}</li>)}</ul></>}{enabled?<EventLeadForm category={category as LeadCategory} enabled/>:<div className="mt-10 max-w-3xl border border-navy/15 bg-white p-8"><h2 className="font-display text-2xl">Start with an inquiry.</h2><p className="mt-4 leading-relaxed">Share your name, organization, website or professional profile, area of interest, and a short proposal. Customized pricing and participation terms are discussed privately. This inquiry does not reserve admission or a placement.</p><a className="event-button mt-6" href={`mailto:${siteConfig.contactEmail}?subject=${encodeURIComponent(subject)}`}>Email the event team</a><p className="mt-4 text-sm">{siteConfig.contactEmail}</p></div>}</>}</div></section></div>}

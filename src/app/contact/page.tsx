@@ -10,13 +10,13 @@ import { JsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
 export const metadata = buildMetadata({
   title: "Contact — Connect With GLOBAL",
   description:
-    "Connect with GLOBAL about membership, partnerships, or any of our initiatives: Global Invitation, Global South Access, Global Digital Access, Global Capital Network, and Global Forum.",
+    "Connect with GLOBAL about membership, partnerships, or any of our initiatives: GLOBAL Invitational, Global South Access, Global Digital Access, Global Capital Network, and Global Forum.",
   path: "/contact",
 });
 
 const pathways = [
-  { label: "Request an invitation", body: "Membership in Global Invitation", href: "/invitation/apply" },
-  { label: "Partnership or sponsorship", body: "Including The Global Invitation, San Antonio", href: "/contact?topic=partnership" },
+  { label: "Request an invitation", body: "Golf, Summit passes, and GCN membership", href: "/invitation/registration" },
+  { label: "Partnership or sponsorship", body: "Including GLOBAL Invitational, San Antonio", href: "/partnerships" },
   { label: "Global South Access", body: "Regional partnerships and market access", href: "/contact?topic=south" },
   { label: "Global Digital Access", body: "Technology and infrastructure partnerships", href: "/contact?topic=digital" },
   { label: "Global Capital Network", body: "Institutional and capital relationships", href: "/contact?topic=capital" },
