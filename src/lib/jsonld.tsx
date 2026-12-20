@@ -19,7 +19,7 @@ export function organizationJsonLd() {
     name: siteConfig.name,
     alternateName: siteConfig.legalName,
     url: siteConfig.url,
-    logo: `${siteConfig.url}/icon.svg`,
+    logo: `${siteConfig.url}/images/global-access-lockup.png`,
     description: siteConfig.description,
     slogan: siteConfig.tagline,
     ...(siteConfig.social.length ? { sameAs: siteConfig.social.map((s) => s.href) } : {}),

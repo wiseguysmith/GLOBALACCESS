@@ -8,7 +8,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PageHero } from "@/components/sections/PageHero";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { CtaBand } from "@/components/sections/CtaBand";
-import { GlobalMark } from "@/components/ui/Wordmark";
+import { GlobalLogo } from "@/components/ui/Wordmark";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
 
 export const metadata = buildMetadata({
@@ -64,9 +64,9 @@ export default function EcosystemPage() {
           />
           <div className="mt-16 lg:mt-20" role="group" aria-label="GLOBAL ecosystem structure">
             <div className="surface-dark flex flex-col items-center gap-4 rounded-t-sm bg-navy px-6 py-10 text-center text-white sm:flex-row sm:justify-center sm:gap-6">
-              <GlobalMark className="h-10 w-14 text-white" />
+              <GlobalLogo alt="GLOBAL Access" className="w-64 sm:w-72" />
               <div>
-                <p className="font-display text-xl font-semibold tracking-[0.3em]">GLOBAL</p>
+
                 <p className="mt-1 text-sm text-mist">Shared philosophy · standards · relationships</p>
               </div>
             </div>

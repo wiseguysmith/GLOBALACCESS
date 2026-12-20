@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { initiativeList } from "@/config/initiatives";
 import { invitationNav, legalNav, regulatoryNotice, siteConfig } from "@/config/site";
-import { Wordmark } from "@/components/ui/Wordmark";
+import { GlobalLogo } from "@/components/ui/Wordmark";
 import { ArrowLink } from "@/components/ui/Button";
 
 const organizationLinks = [
@@ -46,7 +46,7 @@ export function SiteFooter() {
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <Link href="/" aria-label="GLOBAL — home" className="inline-flex">
-              <Wordmark sublabel="Global Access" />
+              <GlobalLogo className="w-64 sm:w-72" />
             </Link>
             <p className="mt-8 max-w-sm font-display text-2xl leading-snug font-medium tracking-[-0.02em] text-white">
               Bridging Worlds.
