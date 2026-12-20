@@ -50,6 +50,23 @@ export const eventPeople: EventPerson[] = [
     participationConfirmed: true,
     publicationApproved: true,
   },
+  {
+    id: "sarah-spalding",
+    group: "hosts",
+    name: "Sarah Spalding",
+    title: "Capital Network Liaison",
+    organization: "GLOBAL",
+    role: "Host",
+    introduction: "Sarah Spalding connects GLOBAL’s sponsors, speakers, and partners with opportunities across Latin America. She helps them identify where their expertise aligns with the priorities of local entrepreneurs and institutions.",
+    biography: [
+      "Of Panamanian-British heritage, Sarah works in English, Spanish, and French. She has interpreted for the United Nations Development Programme (UNDP), the United Nations Environment Programme (UNEP), the Inter-American Development Bank, and the Government of Panama.",
+      "As Stakeholder Engagement Officer at Ponterra, Sarah helped expand a Verra-certified reforestation and carbon credit program in Panama to 1,000 hectares, a step toward its 10,000-hectare goal.",
+      "Educated at Bryn Mawr College, the Sorbonne, and CIDOB in Barcelona, Sarah is also a N.E.W.S. Certified Organizational Coach.",
+    ],
+    headshot: { src: "/images/people/sarah-spalding.png", alt: "Professional portrait of Sarah Spalding, Capital Network Liaison at GLOBAL", position: "center top" },
+    participationConfirmed: true,
+    publicationApproved: true,
+  },
 ];
 export const eventPartners: EventPartner[] = [];
 
