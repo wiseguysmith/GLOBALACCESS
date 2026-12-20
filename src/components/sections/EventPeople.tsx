@@ -5,14 +5,14 @@ import { personGroups, partnerGroups, publishedPeople, publishedPartners, public
 
 function PersonCard({ person }: { person: EventPerson }) {
   const website = publicWebsite(person.website);
-  return <article className="sg-person-card">
+  return <article className="sg-person-card" id={person.id}>
     <div className="sg-person-photo">
-      {person.headshot ? <Image src={person.headshot.src} alt={person.headshot.alt} fill sizes="(min-width: 1000px) 30vw, (min-width: 600px) 45vw, 100vw" style={{ objectPosition: person.headshot.position ?? "center 30%" }} /> : <span className="sg-person-initials" aria-hidden="true">{person.name.split(/\s+/).slice(0, 2).map(part => part[0]).join("")}</span>}
+      {person.headshot ? <Image src={person.headshot.src} alt={person.headshot.alt} fill quality={80} sizes="(min-width: 1000px) 30vw, (min-width: 600px) 45vw, 100vw" style={{ objectPosition: person.headshot.position ?? "center 30%" }} /> : <span className="sg-person-initials" aria-hidden="true">{person.name.split(/\s+/).slice(0, 2).map(part => part[0]).join("")}</span>}
       <span className="sg-person-role">{person.role}</span>
     </div>
-    <div className="sg-person-copy"><h4>{person.name}</h4><p className="sg-person-title">{person.title}{person.organization ? ` · ${person.organization}` : ""}</p><p>{person.introduction}</p>
+    <div className="sg-person-copy"><h4>{person.name}</h4><p className="sg-person-title">{person.title}{person.organization ? ` | ${person.organization}` : ""}</p><p>{person.introduction}</p>
       {person.session && <p className="sg-person-session">{person.session}</p>}
-      {person.biography.length > 0 && <details className="sg-person-bio"><summary>Read biography <Plus size={18} aria-hidden="true" /></summary><div>{person.biography.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div></details>}
+      {(person.biography.length > 0 || person.statement) && <details className="sg-person-bio"><summary>Read full biography <Plus size={18} aria-hidden="true" /></summary><div>{person.biography.map((paragraph, index) => <p key={index}>{paragraph}</p>)}{person.statement && <p className="sg-person-statement"><strong>{person.statement}</strong></p>}</div></details>}
       {website && <a className="sg-person-profile" href={website}>Professional profile</a>}
     </div>
   </article>;

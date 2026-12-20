@@ -6,12 +6,12 @@ The San Antonio event page includes people and partner sections with deliberate 
 Use “Meet your hosts” as the event-facing group. An approved individual’s title may include “Founder”; this does not create a separate corporate leadership directory.
 
 ## Content source
-Edit `src/content/event-people.ts`. Both arrays start empty. Add only approved public material to this repository; keep private drafts elsewhere.
+Edit `src/content/event-people.ts`. The arrays hold approved public records as they become available. Add only approved public material to this repository; keep private drafts elsewhere.
 
 ### Each person
 - Unique `id`, `group` (`hosts`, `speakers`, or `media`), approved public name, professional title, optional organization, and participation role.
 - `introduction`: short approved introduction for the card.
-- `biography`: approved paragraphs, displayed in a keyboard-accessible native biography disclosure.
+- `biography`: approved paragraphs, displayed in a keyboard-accessible native biography disclosure. Optional `statement` preserves an emphasized closing statement.
 - Optional `session`: only an approved session title; do not invent times or assignments.
 - Optional `website`: a valid HTTPS professional-profile URL.
 - Optional `headshot`: local `src`, descriptive `alt`, and optional `position` such as `center 30%`.
