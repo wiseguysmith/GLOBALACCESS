@@ -11,6 +11,7 @@ export interface EventPerson {
   statement?: string;
   headshot?: { src: string; alt: string; position?: string };
   session?: string;
+  sharedFeature?: string;
   website?: string;
   participationConfirmed: boolean;
   publicationApproved: boolean;
@@ -67,7 +68,32 @@ export const eventPeople: EventPerson[] = [
     participationConfirmed: true,
     publicationApproved: true,
   },
+  {
+    id: "maya-elz-davis", group: "speakers", sharedFeature: "davis",
+    name: "Maya Elz Davis", role: "Speaker",
+    title: "Co-Founder, Executive Vice Chairwoman, President & Chief Ecosystem Strategy Officer",
+    organization: "Labs Companies, Inc.", introduction: "", biography: [],
+    headshot: { src: "/images/people/maya-davis.jpeg", alt: "Portrait of Maya Elz Davis", position: "center top" },
+    participationConfirmed: true, publicationApproved: true,
+  },
+  {
+    id: "durand-davis", group: "speakers", sharedFeature: "davis",
+    name: "Duránd F. Davis Jr.", role: "Speaker",
+    title: "Founder, Executive Chairman & CEO", organization: "Labs Companies, Inc.", introduction: "",
+    biography: [
+      "Duránd F. Davis Jr. is a Choctaw Aboriginal American founder, funder, AI researcher, software engineer, and philanthropist.",
+      "His work spans frontier intelligence research, technological innovation, venture capital, and the development of technologies designed to enhance human capabilities.",
+      "Davis founded Labs Investor Group, where he serves as Managing General Partner, Limited Partner, and Co-Chief Executive Investment Officer.",
+      "He is a Founding Co-Chair of Labs Foundations.",
+    ],
+    headshot: { src: "/images/people/durand-davis.png", alt: "Portrait of Duránd F. Davis Jr.", position: "center top" },
+    participationConfirmed: true, publicationApproved: true,
+  },
 ];
+export const davisSpeakerFeature = {
+  title: "Maya Elz Davis & Duránd F. Davis Jr.",
+  introduction: "Maya Elz Davis and Duránd F. Davis Jr. are husband-and-wife founders, funders, artificial intelligence researchers and philanthropists. At Labs Companies, Inc., a frontier intelligences supercompany developing human-enhancement technologies, Maya serves as Co-Founder, Executive Vice Chairwoman, President and Chief Ecosystem Strategy Officer, while Duránd serves as Founder, Executive Chairman and CEO. Together, they are the founders, Managing General Partners, Limited Partners and Co-Chief Executive Investment Officers of Labs Investor Group, and Founding Co-Chairs of Labs Foundations. Their shared mission is to build, fund and advance frontier intelligences for the betterment of humankind.",
+};
 export const eventPartners: EventPartner[] = [];
 
 export const personGroups = [

@@ -527,3 +527,18 @@ body:has(.signature-page) .site-header { animation: none; background: #101e30eb;
 #people-hosts .sg-person-copy { padding:clamp(1.5rem,3vw,2.5rem); }
 #people-hosts .sg-person-copy h4 { font-size:clamp(2rem,3vw,3rem); }
 @media(max-width:700px) { #people-hosts .sg-person-grid { grid-template-columns:1fr; } }
+
+/* A shared introduction with equal individual speaker portraits and biographies. */
+.sg-speaker-duo { border:1px solid #14282226; background:#fff; scroll-margin-top:calc(var(--header-h) + 2rem); }
+.sg-duo-introduction { padding:clamp(1.5rem,4vw,3.5rem); background:#101e30; color:#f7f5ef; }
+.sg-duo-introduction .sg-kicker { color:#d6bd8c; }
+.sg-duo-introduction h4 { font:400 clamp(2rem,4vw,3.5rem)/1.15 Georgia,serif; letter-spacing:-.035em; margin-block:1rem 1.5rem; }
+.sg-duo-introduction > p:last-child { max-width:1000px; font-size:1rem; line-height:1.9; color:#e1e4e4; }
+.sg-duo-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
+.sg-duo-grid .sg-person-card { border:0; min-width:0; scroll-margin-top:calc(var(--header-h) + 2rem); }
+.sg-duo-grid .sg-person-copy { padding:clamp(1.5rem,3vw,2.5rem); }
+.sg-duo-grid .sg-person-copy h4 { font-size:clamp(2rem,3vw,3rem); }
+.sg-duo-grid .sg-person-photo { aspect-ratio:4/5; }
+.sg-person-copy .sg-bio-pending { color:#725c31; font-size:.875rem; border-top:1px solid #14282226; padding-top:1rem; margin-top:1.5rem; }
+.sg-speaker-duo + .sg-person-grid { margin-top:2rem; }
+@media(max-width:700px) { .sg-duo-grid { grid-template-columns:1fr; } .sg-duo-grid .sg-person-card + .sg-person-card { border-top:1px solid #14282226; } }

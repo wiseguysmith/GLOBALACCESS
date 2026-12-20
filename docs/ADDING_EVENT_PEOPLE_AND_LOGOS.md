@@ -30,3 +30,7 @@ Logos use contain sizing, preserving original proportions and colors. They are g
 Confirm spelling, role, organization, bio approval, portrait/logo usage permission, working profile/website link, and the relationship category. Review portraits on desktop and mobile; check focal points and biography disclosures. Publish using the existing branch/build/deploy workflow.
 
 No registration, pricing, calendar, or payment behavior is changed by this layout.
+
+## Maya and Duránd shared speaker feature
+
+Both speaker records use `sharedFeature: "davis"`; the shared introduction lives in `davisSpeakerFeature`. Each record still requires participation confirmation and publication approval. Add Maya's approved individual biography to her `biography` array when received; the coming-soon message automatically becomes an expandable biography. Portraits use equal 4:5 frames while keeping the source images intact. No joint session is advertised until its details are confirmed.
