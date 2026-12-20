@@ -21,7 +21,7 @@ function PersonCard({ person }: { person: EventPerson }) {
 export function EventPeople() {
   const people = publishedPeople();
   return <section id="people" className="sg-people" aria-labelledby="event-people-heading"><div className="sg-container">
-    <div className="sg-people-heading"><div><p className="sg-kicker">Hosts · Speakers · Media</p><h2 id="event-people-heading">The people behind<br/><em>the conversation.</em></h2></div><div><p>A gathering takes its character from the people in the room. Meet the hosts, speakers, and media voices as the San Antonio lineup is announced.</p><Link className="sg-text-link" href="/invitation/inquire/speaker">Explore speaking opportunities</Link></div></div>
+    <div className="sg-people-heading"><div><p className="sg-kicker">Hosts · GLOBAL Team · Speakers · Media</p><h2 id="event-people-heading">The people behind<br/><em>the conversation.</em></h2></div><div><p>A gathering takes its character from the people in the room. Meet the hosts, GLOBAL team, speakers, and media voices as the San Antonio lineup is announced.</p><Link className="sg-text-link" href="/invitation/inquire/speaker">Explore speaking opportunities</Link></div></div>
     <div className={`sg-people-groups${people.length ? " sg-people-populated" : ""}`}>{personGroups.map(group => {
       const members = people.filter(person => person.group === group.id);
       return <div className="sg-people-group" key={group.id} id={`people-${group.id}`}><header><p className="sg-kicker">{group.label}</p><h3>{group.title}</h3><p>{group.description}</p></header>

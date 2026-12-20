@@ -56,7 +56,7 @@ export const eventPeople: EventPerson[] = [
     name: "Sarah Spalding",
     title: "Capital Network Liaison",
     organization: "GLOBAL",
-    role: "Host",
+    role: "GLOBAL team",
     introduction: "Sarah Spalding connects GLOBAL’s sponsors, speakers, and partners with opportunities across Latin America. She helps them identify where their expertise aligns with the priorities of local entrepreneurs and institutions.",
     biography: [
       "Of Panamanian-British heritage, Sarah works in English, Spanish, and French. She has interpreted for the United Nations Development Programme (UNDP), the United Nations Environment Programme (UNEP), the Inter-American Development Bank, and the Government of Panama.",
@@ -71,7 +71,7 @@ export const eventPeople: EventPerson[] = [
 export const eventPartners: EventPartner[] = [];
 
 export const personGroups = [
-  { id: "hosts", title: "Meet your hosts", label: "Your welcome to GLOBAL", description: "Meet the people welcoming the GLOBAL community to San Antonio.", pending: "Host introductions to follow" },
+  { id: "hosts", title: "Hosts & GLOBAL team", label: "Your welcome to GLOBAL", description: "Meet the people bringing the GLOBAL community together in San Antonio.", pending: "Host and team introductions to follow" },
   { id: "speakers", title: "Summit speakers", label: "Ideas & perspectives", description: "The voices joining the Future in Finance Summit. Speaker profiles and session details will be announced as confirmed.", pending: "Speaker announcements to follow" },
   { id: "media", title: "Finance Street & media", label: "Conversations that travel", description: "Podcast guests, interview contributors, and media voices. Participation and recording details will be announced when confirmed.", pending: "Media lineup to follow" },
 ] as const;
