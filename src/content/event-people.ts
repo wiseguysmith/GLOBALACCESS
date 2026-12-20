@@ -9,7 +9,7 @@ export interface EventPerson {
   introduction: string;
   biography: string[];
   statement?: string;
-  headshot?: { src: string; alt: string; position?: string };
+  headshot?: { src: string; alt: string; position?: string; unoptimized?: boolean };
   session?: string;
   sharedFeature?: string;
   website?: string;
@@ -87,6 +87,18 @@ export const eventPeople: EventPerson[] = [
       "He is a Founding Co-Chair of Labs Foundations.",
     ],
     headshot: { src: "/images/people/durand-davis.png", alt: "Portrait of Duránd F. Davis Jr.", position: "center top" },
+    participationConfirmed: true, publicationApproved: true,
+  },
+  {
+    id: "angel-livas", group: "media", name: "Angel N. Livas", role: "Media",
+    title: "Media executive, entrepreneur and TEDx speaker",
+    introduction: "Angel N. Livas is a TEDx speaker, award-winning producer, and technology entrepreneur whose work centers on a question that spans media and health research: Who’s missing?",
+    biography: [
+      "She is the founder and CEO of ALIVE Podcast Network® and the founder of ALIVE Media, where she amplifies Black voices across podcasting and connected television and helps creators retain ownership of their work.",
+      "Angel is also co-founder and Chief Communications Officer of IndyGeneUS BIO, a BioFinTech company working to bring greater representation of African and Indigenous populations to the genomic data that informs drug discovery, diagnostics, and therapeutic development.",
+      "Over more than two decades in media, Angel has produced for Larry King and Jane Pauley and led nationally syndicated radio programming at AARP. A Howard University graduate, she is a 2024 Inc. Female Founders 250 honoree and a recipient of the Presidential Lifetime Achievement Award.",
+    ],
+    headshot: { src: "/images/people/angel-livas.png", alt: "Portrait of Angel N. Livas", position: "right center", unoptimized: true },
     participationConfirmed: true, publicationApproved: true,
   },
 ];
