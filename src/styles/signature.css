@@ -507,3 +507,8 @@ body:has(.signature-page) .site-header { animation: none; background: #101e30eb;
 
 .sg-people-groups:not(.sg-people-populated) .sg-people-group { display:flex; flex-direction:column; }
 .sg-people-groups:not(.sg-people-populated) .sg-people-group > header { flex:1; }
+
+@supports (grid-template-rows:subgrid) {
+ .sg-people-groups:not(.sg-people-populated) { row-gap:0; }
+ .sg-people-groups:not(.sg-people-populated) .sg-people-group { display:grid; grid-template-rows:subgrid; grid-row:span 2; row-gap:0; }
+}
