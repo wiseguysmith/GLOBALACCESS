@@ -30,7 +30,7 @@ export function SignatureMotion({ children }: { children: ReactNode }) {
           observer.unobserve(entry.target);
         });
       }, { threshold: 0.12 });
-      page.querySelectorAll(".sg-intro > div, .sg-golf-story, .sg-format > div, .sg-summit-grid > div, .sg-program-heading > div, .sg-program-timeline article, .sg-program-pillars details, .sg-workshop > div, .sg-marketplace > div, .sg-section-head > *, .sg-package-layout > div, .sg-impact > div, .sg-stay-copy, .sg-registration > div, .sg-faq > div, .sg-partner-rows > a, .sg-closing .sg-container").forEach((element, index) => {
+      page.querySelectorAll(".sg-intro > div, .sg-golf-story, .sg-format > div, .sg-summit-grid > div, .sg-program-heading > div, .sg-program-timeline article, .sg-program-pillars details, .sg-workshop > div, .sg-marketplace > div, .sg-section-head > *, .sg-package-layout > div, .sg-impact > div, .sg-stay-copy, .sg-registration > div, .sg-faq > div, .sg-partner-rows > a, .sg-closing .sg-container, .sg-people-heading > div, .sg-people-group, .sg-logo-announcement, .sg-logo-card").forEach((element, index) => {
         (element as HTMLElement).dataset.motionDelay = String((index % 3) * 65);
         observer.observe(element);
       });

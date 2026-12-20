@@ -1,0 +1,50 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Plus } from "lucide-react";
+import { personGroups, partnerGroups, publishedPeople, publishedPartners, publicWebsite, type EventPerson } from "@/content/event-people";
+
+function PersonCard({ person }: { person: EventPerson }) {
+  const website = publicWebsite(person.website);
+  return <article className="sg-person-card">
+    <div className="sg-person-photo">
+      {person.headshot ? <Image src={person.headshot.src} alt={person.headshot.alt} fill sizes="(min-width: 1000px) 30vw, (min-width: 600px) 45vw, 100vw" style={{ objectPosition: person.headshot.position ?? "center 30%" }} /> : <span className="sg-person-initials" aria-hidden="true">{person.name.split(/\s+/).slice(0, 2).map(part => part[0]).join("")}</span>}
+      <span className="sg-person-role">{person.role}</span>
+    </div>
+    <div className="sg-person-copy"><h4>{person.name}</h4><p className="sg-person-title">{person.title}{person.organization ? ` · ${person.organization}` : ""}</p><p>{person.introduction}</p>
+      {person.session && <p className="sg-person-session">{person.session}</p>}
+      {person.biography.length > 0 && <details className="sg-person-bio"><summary>Read biography <Plus size={18} aria-hidden="true" /></summary><div>{person.biography.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div></details>}
+      {website && <a className="sg-person-profile" href={website}>Professional profile</a>}
+    </div>
+  </article>;
+}
+
+export function EventPeople() {
+  const people = publishedPeople();
+  return <section id="people" className="sg-people" aria-labelledby="event-people-heading"><div className="sg-container">
+    <div className="sg-people-heading"><div><p className="sg-kicker">Hosts · Speakers · Media</p><h2 id="event-people-heading">The people behind<br/><em>the conversation.</em></h2></div><div><p>A gathering takes its character from the people in the room. Meet the hosts, speakers, and media voices as the San Antonio lineup is announced.</p><Link className="sg-text-link" href="/invitation/inquire/speaker">Explore speaking opportunities</Link></div></div>
+    <div className={`sg-people-groups${people.length ? " sg-people-populated" : ""}`}>{personGroups.map(group => {
+      const members = people.filter(person => person.group === group.id);
+      return <div className="sg-people-group" key={group.id} id={`people-${group.id}`}><header><p className="sg-kicker">{group.label}</p><h3>{group.title}</h3><p>{group.description}</p></header>
+        {members.length > 0 ? <div className="sg-person-grid">{members.map(person => <PersonCard person={person} key={person.id} />)}</div> : <div className="sg-person-announcement"><div className="sg-portrait-reserve" aria-hidden="true"><span className="sg-portrait-ring"/><span className="sg-portrait-monogram">GLOBAL<br/><em>Invitational</em></span></div><div><span className="sg-announcement-label">Lineup announcements</span><p>{group.pending}</p></div></div>}
+      </div>;
+    })}</div>
+    <div className="sg-people-foot"><p>Names, portraits, and biographies will be added as participation is confirmed and approved for announcement.</p><Link className="sg-text-link" href="/invitation/inquire/media">Connect about Finance Street & media</Link></div>
+  </div></section>;
+}
+
+export function EventPartnerLogos() {
+  const partners = publishedPartners();
+  return <section id="event-partners" className="sg-event-partners" aria-labelledby="event-partners-heading"><div className="sg-container">
+    <div className="sg-people-heading"><div><p className="sg-kicker">Organizations behind the experience</p><h2 id="event-partners-heading">Shared purpose.<br/><em>Distinct contributions.</em></h2></div><p>Discover the organizations supporting the San Antonio edition. Sponsors, exhibitors, and media partners will be identified separately as their participation is confirmed.</p></div>
+    {partners.length === 0 ? <div className="sg-logo-announcement"><p className="sg-announcement-label">Partner announcements to follow</p><h3>Good company.<br/><em>Worth introducing.</em></h3><div className="sg-partner-categories">{partnerGroups.map(group => <span key={group.id}>{group.title}</span>)}</div><p>Confirmed organizations and their approved logos will appear here.</p></div> : <div className="sg-logo-groups">{partnerGroups.map(group => {
+      const members = partners.filter(partner => partner.group === group.id);
+      if (!members.length) return null;
+      return <div key={group.id}><h3>{group.title}</h3><div className="sg-logo-grid">{members.map(partner => {
+        const website = publicWebsite(partner.website);
+        const content = <>{partner.logo ? <Image src={partner.logo.src} alt={partner.logo.alt} width={300} height={130} sizes="(min-width: 900px) 22vw, 45vw" /> : <span className="sg-partner-wordmark">{partner.name}</span>}<span className="sg-partner-name">{partner.name}</span>{partner.description && <span className="sg-partner-description">{partner.description}</span>}</>;
+        return <article className="sg-logo-card" key={partner.id}>{website ? <a href={website} aria-label={`Visit ${partner.name}`}>{content}</a> : <div>{content}</div>}</article>;
+      })}</div></div>;
+    })}</div>}
+    <div className="sg-people-foot"><p>Interested in supporting the event? Partnership scope and participation are discussed individually.</p><Link className="sg-text-link" href="/invitation/inquire/sponsor">Explore sponsorship opportunities</Link></div>
+  </div></section>;
+}

@@ -1,3 +1,4 @@
+import { EventPeople, EventPartnerLogos } from "./EventPeople";
 import { EventOffers, MembershipComparison } from "./EventOffers";
 import { eventDetails, ticketOptions, usd } from "@/config/event-offers";
 import { registrationHref, registrationWorkflow } from "@/lib/registration/friendly-sky";
@@ -44,7 +45,7 @@ export function InvitationalEvent() {
         <a href="#register"><span>Your team experience</span><strong>{usd(ticketOptions.team.amount)}<span> / two golfers</span></strong><ArrowUpRight size={22} strokeWidth={1.3}/></a>
       </div>
 
-      <nav className="sg-subnav" aria-label="Event sections"><div className="sg-container"><a href="#golf">01 <span>The Invitational</span></a><a href="#competition">Competition details</a><a href="#summit">02 <span>The Summit</span></a><a href="#summit-program">Program preview</a><a href="#gcn">GCN experiences</a><a href="#media">Media</a><a href="#partners">Sponsorship</a><a href="#register" className="sg-subnav-cta">Registration <ArrowUpRight size={16}/></a></div></nav>
+      <nav className="sg-subnav" aria-label="Event sections"><div className="sg-container"><a href="#golf">01 <span>The Invitational</span></a><a href="#competition">Competition details</a><a href="#summit">02 <span>The Summit</span></a><a href="#summit-program">Program preview</a><a href="#people">Hosts & speakers</a><a href="#gcn">GCN experiences</a><a href="#media">Media</a><a href="#event-partners">Sponsors & partners</a><a href="#register" className="sg-subnav-cta">Registration <ArrowUpRight size={16}/></a></div></nav>
 
       <section id="overview" className="sg-intro sg-container">
         <div className="sg-margin-note"><span className="sg-kicker">The San Antonio edition</span><p>Good company.<br/>Shared perspective.<br/>A world of possibility.</p><span className="sg-tiny-mark" aria-hidden="true">G / I</span></div>
@@ -74,6 +75,7 @@ export function InvitationalEvent() {
         </div>
       </section>
 
+      <EventPeople/>
       <SummitProgram/>
 
       <section id="venue" className="sg-venue">
@@ -107,6 +109,7 @@ export function InvitationalEvent() {
 
       <section id="faq" className="sg-faq sg-container"><div><p className="sg-kicker">Before you join us</p><h2>A few<br/><em>good details.</em></h2><p>Questions about the experience?<br/><a href="mailto:info@mindfultech.services">info@mindfultech.services</a></p></div><div>{eventFaqs.map(([question,answer])=><details key={question}><summary>{question}<Plus size={18} strokeWidth={1.2}/></summary><p>{answer}</p></details>)}</div></section>
 
+      <EventPartnerLogos/>
       <section id="partners" className="sg-partners"><div className="sg-container"><p className="sg-kicker">A shared ambition</p><h2>Be part of<br/><em>what comes together.</em></h2><div className="sg-partner-rows">{[["01","Partner with the San Antonio edition","Explore brand exposure, hospitality activations, program sponsorships, and marketplace participation for San Antonio 2027. Media partnerships are also welcomed. Customized pricing, inventory, placement, and deliverables are discussed privately and confirmed separately.","sponsor","Become a Sponsor"],["02","Bring something exceptional","Apply to provide a service or product for golf, the Summit, or both. Placement and admission are reviewed separately.","vendor","Apply as a Vendor"],["03","Start a conversation","Tickets, travel, accessibility, or an idea worth exploring. Connect with the event team.","general","Ask a Question"]].map(([number,title,body,kind,cta])=><Link key={kind} href={`/invitation/inquire/${kind}`}><span className="sg-partner-number">{number}</span><span><h3>{title}</h3><p>{body}</p></span><span className="sg-partner-action">{cta}<ArrowUpRight size={24} strokeWidth={1.2}/></span></Link>)}</div></div></section>
 
       <section className="sg-closing"><Image src="/images/briggs-veranda.webp" alt="Evening light on the Briggs Ranch clubhouse veranda" fill quality={80} sizes="100vw"/><div className="sg-closing-shade"/><div className="sg-container"><p className="sg-kicker">The GLOBAL Invitational series</p><h2>San Antonio is<br/><em>only the beginning.</em></h2><p>One network. New perspectives. Further editions planned across U.S. and international destinations.</p><div><Link href="/invitation/inquire/future" className="sg-button">Get Future Event Updates <ArrowUpRight size={18}/></Link><Link href="/invitation" className="sg-text-link">Discover the series <ArrowRight size={18}/></Link></div><small>Future locations and dates will be announced when confirmed.</small></div></section>
