@@ -513,10 +513,17 @@ body:has(.signature-page) .site-header { animation: none; background: #101e30eb;
  .sg-people-groups:not(.sg-people-populated) .sg-people-group { display:grid; grid-template-rows:subgrid; grid-row:span 2; row-gap:0; }
 }
 
-/* Hosts and single confirmed contributors receive a featured portrait-and-biography composition. */
-:is(.sg-person-grid > .sg-person-card:only-child, #people-hosts .sg-person-card) { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); align-items:start; scroll-margin-top:calc(var(--header-h) + 2rem); }
-:is(.sg-person-grid > .sg-person-card:only-child, #people-hosts .sg-person-card) .sg-person-photo { position:sticky; top:calc(var(--header-h) + 1rem); width:100%; }
-:is(.sg-person-grid > .sg-person-card:only-child, #people-hosts .sg-person-card) .sg-person-copy { padding:clamp(1.5rem,3vw,3rem); }
-:is(.sg-person-grid > .sg-person-card:only-child, #people-hosts .sg-person-card) h4 { font-size:clamp(2.4rem,4vw,4rem); }
+/* Single confirmed contributors receive a featured portrait-and-biography composition. */
+.sg-person-grid > .sg-person-card:only-child { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); align-items:start; scroll-margin-top:calc(var(--header-h) + 2rem); }
+.sg-person-grid > .sg-person-card:only-child .sg-person-photo { position:sticky; top:calc(var(--header-h) + 1rem); width:100%; }
+.sg-person-grid > .sg-person-card:only-child .sg-person-copy { padding:clamp(1.5rem,3vw,3rem); }
+.sg-person-grid > .sg-person-card:only-child h4 { font-size:clamp(2.4rem,4vw,4rem); }
 .sg-person-copy .sg-person-statement { border-left:2px solid #c8ad7b; padding-left:1.25rem; margin-top:1.5rem; color:var(--sg-ink); }
-@media(max-width:700px) { :is(.sg-person-grid > .sg-person-card:only-child, #people-hosts .sg-person-card) { display:block; } :is(.sg-person-grid > .sg-person-card:only-child, #people-hosts .sg-person-card) .sg-person-photo { position:relative; top:auto; } }
+@media(max-width:700px) { .sg-person-grid > .sg-person-card:only-child { display:block; } .sg-person-grid > .sg-person-card:only-child .sg-person-photo { position:relative; top:auto; } }
+
+/* Equal host cards keep portraits aligned while biographies expand independently. */
+#people-hosts .sg-person-grid { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
+#people-hosts .sg-person-card { scroll-margin-top:calc(var(--header-h) + 2rem); }
+#people-hosts .sg-person-copy { padding:clamp(1.5rem,3vw,2.5rem); }
+#people-hosts .sg-person-copy h4 { font-size:clamp(2rem,3vw,3rem); }
+@media(max-width:700px) { #people-hosts .sg-person-grid { grid-template-columns:1fr; } }
