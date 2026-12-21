@@ -1,18 +1,14 @@
-# Verified Friendly Sky destinations
+# Friendly Sky purchase destinations
 
-Verified from the public portal at https://events.globalaccess.live/event.
+The owner requested these package-group links for the public purchase buttons:
 
-- Golf package group: https://events.globalaccess.live/event/global-invitational-charity-golf-challenge-02-03-2027-1200/package?e=q90&pg=kw16
-  - Matching option: Twosome Package, quantity two, USD 4,000 per person / USD 8,000 total. Main-site instructions identify the named option and explain that current stay packages are not the optional upgrade offer.
-- Summit package group: https://events.globalaccess.live/event/global-invitational-the-future-in-finance-summit-02-04-2027-0900/package?e=q90&pg=qz20
-  - Matching option: Summit Pass (Basic), USD 499 per person. Current provider copy says open purchase and optional profile questions; the main site reflects that without inventing approval steps.
-- The observed public support address is globalaccess@friendlysky.com.
+- All three golf cards (solo, solo with hospitality, and two-person team): https://events.globalaccess.live/event/global-invitational-charity-golf-challenge-02-03-2027-1200/package?e=q90&pg=kw16
+- Basic Summit Pass: https://events.globalaccess.live/event/global-invitational-the-future-in-finance-summit-02-04-2027-0900/package?e=q90&pg=qz20
 
-Public listings verify destinations and displayed products, not merchant processing, inventory synchronization, qualification rules, or successful fulfillment. No selection, cart, application, lead, or transaction was submitted during verification.
+The public golf page lists Twosome Package at USD 4,000 per person / USD 8,000 for two and Individual Golfer Package at USD 5,000. All golf card buttons open the package selection page; they do not preselect or purchase a package. The solo card notes the provider's current USD 5,000 individual price. Confirm hospitality, availability, and current terms on Friendly Sky.
 
-Solo base entry, solo hospitality, individually selectable team upgrades, and GCN annual membership remain inquiry-only until aligned with the approved offer. No $250 spectator pass or celebrity package is added to the main website.
+After reviewing the live Summit listing, the owner approved USD 499 for one day (February 4 or February 5) and USD 800 for both days. This supersedes the earlier USD 499-for-both-days instruction. The public website reflects these approved prices; no future price increase has been added without approval.
 
-Public URL defaults remain overrideable with the documented server environment variables. An explicit blank or invalid override disables that destination rather than silently falling back to a different product.
+Explicit environment overrides remain supported. An explicit blank or invalid override disables that destination. The environment example supplies the approved links for all four buttons. GCN membership stays inquiry-only unless a valid destination is configured.
 
-## Superseding Summit-date correction
-The owner clarified that one USD 499 Basic Summit Pass covers BOTH February 4 and 5, 2027. Golf remains February 3; the overall event now ends February 5. A fresh public provider inspection still showed admission on February 4 only. Purchase routing for Summit passes and golf bundles is therefore temporarily inquiry-only until two-day validity is verified in Friendly Sky; stored URLs remain available for reactivation. No hospitality nights or additional benefits are inferred. February 5 program details remain pending.
+Public listings verify destinations and displayed packages, not payment processing or inventory. No package selection, cart, application, or transaction was submitted during verification. Public provider support: globalaccess@friendlysky.com.

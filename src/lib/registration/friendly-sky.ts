@@ -1,4 +1,4 @@
-import { ticketOptions, usd } from "../../config/event-offers.ts";
+import { ticketOptions, summitPassPrices, usd } from "../../config/event-offers.ts";
 import type { TicketProduct } from "@/config/event-offers";
 
 // Verified by inspecting the public event portal and its product listings.
@@ -7,22 +7,22 @@ export const publishedFriendlySkyOptions = {
   team: "https://events.globalaccess.live/event/global-invitational-charity-golf-challenge-02-03-2027-1200/package?e=q90&pg=kw16",
   summit: "https://events.globalaccess.live/event/global-invitational-the-future-in-finance-summit-02-04-2027-0900/package?e=q90&pg=qz20",
 } as const;
-// Verify February 4–5 validity in Friendly Sky, including bundled golf passes,
-// before purchase routing is enabled again. Public listing still says February 4 only.
-export const providerSummitCoverageConfirmed = false;
+// Owner approved the current one-day / two-day pricing after reviewing the live listing.
+export const providerSummitCoverageConfirmed = true;
 // Explicit environment overrides (including a blank value to disable) take priority.
 export function friendlySkyDestinations(): Record<TicketProduct, string | null> {
   return {
-    solo: providerSummitCoverageConfirmed ? verifiedPublicUrl(process.env.FRIENDLY_SKY_SOLO_URL) : null,
-    soloHospitality: providerSummitCoverageConfirmed ? verifiedPublicUrl(process.env.FRIENDLY_SKY_SOLO_HOSPITALITY_URL) : null,
-    team: providerSummitCoverageConfirmed ? verifiedPublicUrl(process.env.FRIENDLY_SKY_TEAM_URL ?? publishedFriendlySkyOptions.team) : null,
+    solo: verifiedPublicUrl(process.env.FRIENDLY_SKY_SOLO_URL ?? publishedFriendlySkyOptions.team),
+    soloHospitality: verifiedPublicUrl(process.env.FRIENDLY_SKY_SOLO_HOSPITALITY_URL ?? publishedFriendlySkyOptions.team),
+    team: verifiedPublicUrl(process.env.FRIENDLY_SKY_TEAM_URL ?? publishedFriendlySkyOptions.team),
     summit: providerSummitCoverageConfirmed ? verifiedPublicUrl(process.env.FRIENDLY_SKY_SUMMIT_URL ?? publishedFriendlySkyOptions.summit) : null,
     gcn: verifiedPublicUrl(process.env.FRIENDLY_SKY_MEMBERSHIP_URL),
   };
 }
 export function friendlySkyInstructions(product: TicketProduct): string {
-  if (product === "team") return `On Friendly Sky, select “Twosome Package”: ${usd(ticketOptions.team.amount / 2)} per person for two golfers (${usd(ticketOptions.team.amount)} total). This link is for base team entry. Other packages are listed there; the existing stay packages do not yet match our optional hospitality offer. Contact us about hospitality upgrades.`;
-  if (product === "summit") return `On Friendly Sky, select “Summit Pass (Basic)” at ${usd(ticketOptions.summit.amount)} per person. The current listing offers open purchase with optional attendee profile questions. Follow the provider’s current instructions and terms.`;
+  if (product === "team") return `On Friendly Sky, review “Twosome Package”: ${usd(ticketOptions.team.amount / 2)} per person for two golfers (${usd(ticketOptions.team.amount)} total). Select your package and confirm current inclusions, accommodation, availability, and terms before payment.`;
+  if (product === "solo" || product === "soloHospitality") return "This opens the golf package selection page. Review the Individual Golfer Package and other available options; Friendly Sky currently lists individual golf at $5,000. Confirm the package price, hospitality inclusions, and terms before payment.";
+  if (product === "summit") return `On Friendly Sky, choose a One Day Summit Pass (${usd(summitPassPrices.oneDay)}) for February 4 or 5, or a Two Day Summit Pass (${usd(summitPassPrices.twoDay)}) for both days. The listing offers open purchase with optional attendee profile questions. Confirm current pricing and terms before payment.`;
   return "Continue for the provider’s current instructions, availability, and terms.";
 }
 export function verifiedPublicUrl(value: string | undefined): string | null {

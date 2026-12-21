@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ticketOptions, teamPrice, eventDetails, membershipBenefits, summitBenefits } from '../src/config/event-offers.ts';
+import { ticketOptions, summitPassPrices, teamPrice, eventDetails, membershipBenefits, summitBenefits } from '../src/config/event-offers.ts';
 import { friendlySkyDestinations, registrationHref, verifiedPublicUrl, publishedFriendlySkyOptions, friendlySkyInstructions, providerSummitCoverageConfirmed } from '../src/lib/registration/friendly-sky.ts';
 
 test('approved public prices and per-golfer hospitality totals stay consistent', () => {
@@ -22,9 +22,9 @@ test('missing or invalid provider destinations cannot invent a purchase link', (
   const previous=keys.map(key=>process.env[key]);
   try {
     keys.forEach(key=>delete process.env[key]);
-    assert.equal(registrationHref('team'),providerSummitCoverageConfirmed ? publishedFriendlySkyOptions.team : '/invitation/registration#team');
+    assert.equal(registrationHref('team'),publishedFriendlySkyOptions.team);
     assert.equal(registrationHref('summit'),providerSummitCoverageConfirmed ? publishedFriendlySkyOptions.summit : '/invitation/registration#summit');
-    assert.deepEqual(['solo','soloHospitality','gcn'].map(key=>friendlySkyDestinations()[key]),[null,null,null]);
+    assert.deepEqual(['solo','soloHospitality','gcn'].map(key=>friendlySkyDestinations()[key]),[publishedFriendlySkyOptions.team,publishedFriendlySkyOptions.team,null]);
     assert.ok(friendlySkyInstructions('team').includes('Twosome Package'));
     assert.ok(friendlySkyInstructions('summit').includes('optional attendee profile questions'));
     process.env.FRIENDLY_SKY_TEAM_URL='';
@@ -32,18 +32,18 @@ test('missing or invalid provider destinations cannot invent a purchase link', (
     process.env.FRIENDLY_SKY_SUMMIT_URL='javascript:alert(1)';
     assert.equal(friendlySkyDestinations().summit,null);
     process.env.FRIENDLY_SKY_TEAM_URL='https://registration.example.test/team';
-    assert.equal(registrationHref('team'),providerSummitCoverageConfirmed ? 'https://registration.example.test/team' : '/invitation/registration#team');
-    assert.equal(registrationHref('solo'),'/invitation/registration#solo');
+    assert.equal(registrationHref('team'),'https://registration.example.test/team');
+    assert.equal(registrationHref('solo'),publishedFriendlySkyOptions.team);
   } finally { keys.forEach((key,index)=>{if(previous[index]===undefined)delete process.env[key];else process.env[key]=previous[index];}); }
 });
 
-test('one $499 pass covers both Summit days and the event ends February 5',()=>{
+test('Summit one-day and two-day prices match the approved provider options',()=>{
  assert.equal(ticketOptions.summit.amount,49900);
  assert.equal(ticketOptions.summit.date,'February 4–5, 2027');
- assert.ok(ticketOptions.summit.description.includes('both days'));
+ assert.deepEqual(summitPassPrices,{oneDay:49900,twoDay:80000});
  assert.equal(eventDetails.golfIso,'2027-02-03');
  assert.equal(eventDetails.summitIso,'2027-02-04');
  assert.equal(eventDetails.summitEndIso,'2027-02-05');
  assert.equal(eventDetails.dates,'February 3–5, 2027');
- if (!providerSummitCoverageConfirmed) { assert.equal(friendlySkyDestinations().team,null); assert.equal(friendlySkyDestinations().summit,null); }
+ assert.equal(friendlySkyDestinations().summit,publishedFriendlySkyOptions.summit);
 });

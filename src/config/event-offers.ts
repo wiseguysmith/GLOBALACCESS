@@ -10,12 +10,13 @@ export const eventDetails = {
 } as const;
 
 export const summitBenefits = ["Main-stage keynotes and panels", "Educational workshops", "Exhibitor marketplace access", "General networking"] as const;
+export const summitPassPrices = { oneDay: 49900, twoDay: 80000 } as const;
 export const membershipBenefits = ["Access to four summits, beginning with San Antonio", "Personalized introductions", "Curated matchmaking", "Private networking", "Ongoing community access", "Exclusive access to designated private rooms", "Closed-door discussions", "VIP networking experiences"] as const;
 export const ticketOptions = {
   solo: { name: "Solo Golf Entry", amount: 400000, date: eventDetails.dates, description: "One golf tournament admission and one Future in Finance Summit admission.", inclusions: ["Golf tournament admission", "Future in Finance Summit admission"] },
   soloHospitality: { name: "Solo Golf with Hospitality", amount: 500000, date: eventDetails.dates, description: "One golf entry and Summit admission, plus overnight accommodation and dinner.", inclusions: ["Golf tournament admission", "Future in Finance Summit admission", ...eventDetails.hospitality.inclusions] },
   team: { name: "Two-Person Golf Team", amount: 800000, date: eventDetails.dates, description: "Golf admission for two players and two Future in Finance Summit admissions. Hospitality is selected individually.", inclusions: ["Golf admission for two players", "Two Future in Finance Summit admissions"] },
-  summit: { name: "Basic Summit Pass", amount: 49900, date: eventDetails.summitDate, description: "One $499 pass covers both days of the Future in Finance Summit: February 4 and 5, 2027, in San Antonio.", inclusions: summitBenefits },
+  summit: { name: "Basic Summit Pass", amount: summitPassPrices.oneDay, date: eventDetails.summitDate, description: "$499 for one day: choose February 4 or February 5, 2027. A two-day pass covering both days is $800 per person. Select your pass on Friendly Sky.", inclusions: summitBenefits },
   gcn: { name: "Global Capital Network", amount: 120000, date: "12-month membership", description: "A professional relationship network, separate from individual event admission.", inclusions: membershipBenefits },
 } as const;
 export type TicketProduct = keyof typeof ticketOptions;
