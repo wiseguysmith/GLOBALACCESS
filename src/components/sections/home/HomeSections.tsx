@@ -16,7 +16,7 @@ import { InvitationalCountdown } from "@/components/sections/InvitationalCountdo
 const sanAntonioInquiries = [
   {
     title: "Golf entry",
-    description: "Enter solo or with a teammate. Every golfer receives Summit admission. Optional hospitality is selected per golfer, subject to separate availability.",
+    description: "Choose a Twosome, Twosome Stay, Individual Golfer, or Celebrity Pairing package. Golf packages include two-day Summit access and their listed accommodation and hospitality.",
     action: "Explore golf entry",
   },
   {
@@ -48,7 +48,7 @@ export function SanAntonioInquirySection() {
           teams / eighty golfers at Briggs Ranch Golf Club on February 3, followed by the Future in Finance Summit on February 4–5, where
           participants explore practical developments in finance and cross-border business.
         </p>
-        <p className="mt-5 text-gold">{eventDetails.dates} · {eventDetails.location} · Golf from {usd(ticketOptions.solo.amount)} · Summit {usd(ticketOptions.summit.amount)}</p>
+        <p className="mt-5 text-gold">{eventDetails.dates} · {eventDetails.location} · Individual golf {usd(ticketOptions.solo.amount)} · Summit {usd(ticketOptions.summit.amount)}</p>
         <ArrowLink href={`/invitation/experiences/${flagship.slug}`} className="mt-4 text-white">
           Explore the Invitational
         </ArrowLink>

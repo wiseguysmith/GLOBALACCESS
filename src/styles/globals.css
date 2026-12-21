@@ -378,3 +378,6 @@ body:has(.event-utility-page) .site-header { background: #101e30; }
 .offer-provider h3 { font:400 1.8rem Georgia,serif; }
 .offer-provider p { color:#d4d9dd; margin-top:1rem; line-height:1.8; max-width:70rem; }
 .offer-provider a { display:inline-block; margin-top:1rem; color:#decaa7; text-decoration:underline; text-underline-offset:4px; }
+
+/* Four provider golf packages compare as two balanced columns. */
+@media(min-width:900px) { .offer-grid-golf { grid-template-columns:repeat(2,minmax(0,1fr)); } }

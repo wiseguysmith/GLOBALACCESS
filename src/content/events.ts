@@ -22,7 +22,7 @@ const events: GlobalEvent[] = [
     startDate: eventDetails.golfIso,
     endDate: eventDetails.summitEndIso,
     summary:
-      `Golf at Briggs Ranch on February 3. The Future in Finance Summit on February 4–5. Solo golf ${usd(ticketOptions.solo.amount)}; two-person teams ${usd(ticketOptions.team.amount)}. All golf entrants receive Summit admission. Hospitality is optional per golfer.`,
+      `Golf at Briggs Ranch on February 3. The Future in Finance Summit on February 4–5. Solo golf ${usd(ticketOptions.solo.amount)}; two-person teams ${usd(ticketOptions.team.amount)}. All golf packages include two-day Summit access and their listed accommodation and hospitality.`,
     description: [
       "GLOBAL Invitational is the flagship gathering of the GLOBAL Invitational community: three days in San Antonio bringing competitive golf together with financial education, professional connections, and an exhibitor marketplace.",
       "Day one brings a selective field of 40 two-person teams to Briggs Ranch for competitive golf. The two-day Summit on February 4–5 is planned around finance keynotes, panels, educational workshops, a marketplace, and an evening reception. Session timings, speakers, and the Summit venue remain subject to confirmation.",
@@ -41,7 +41,7 @@ const events: GlobalEvent[] = [
     },
     highlights: [
       { label: "Format", value: "Three days", note: "Golf Feb 3 · Summit Feb 4–5" },
-      { label: "Team entry", value: usd(ticketOptions.team.amount), note: "Two golfers · hospitality optional" },
+      { label: "Team entry", value: usd(ticketOptions.team.amount), note: "Two golfers · February 3 stay included" },
       { label: "Golf field", value: "40 teams", note: "80 players, curated pairings" },
       { label: "Registration", value: "Subject to approval", note: "Solo or team entry through Friendly Sky" },
     ],
@@ -52,7 +52,7 @@ const events: GlobalEvent[] = [
         items: [
           "18-hole golf at Briggs Ranch Golf Club for up to 40 two-person teams",
           "Applications, participant qualification, and registration managed by Friendly Sky",
-          "Food, beverages, and on-course hospitality subject to final contracts",
+          "Golf-day food, beverages, and awards dinner included in the listed golf packages",
           "Competition format and official rules to be announced",
           "Charitable program subject to approved funding and rules",
         ],

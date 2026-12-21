@@ -45,3 +45,7 @@ Record final test/build and responsive review results in the delivery summary. N
 ## Current purchase links and Summit pricing
 
 The owner approved the golf package-group URL for all three golf cards and the Summit package-group URL for the Basic Summit Pass. After reviewing Friendly Sky, the approved Summit price is USD 499 for one day (February 4 or 5) and USD 800 for both days. This supersedes the earlier two-day USD 499 instruction. See FRIENDLY_SKY_CONNECTION.md for current routing, provider pricing differences, and verification limits.
+
+## Current golf package alignment
+
+The owner requested the golf prices and inclusions match the live Friendly Sky listing. Current packages are Twosome (USD 4,000 per person / USD 8,000 for two), Twosome Stay (USD 5,000 per person / USD 10,000 for two), Individual Golfer (USD 5,000), and Celebrity Pairing (USD 10,000). Each package includes its listed accommodation, food and beverage, awards dinner, two-day Summit access, and closing event; night putting is listed for the two team packages. Twosome Stay uses the explicitly listed shared-room arrangements. This supersedes the old USD 4,000 solo and optional USD 1,000 per-golfer hospitality model. The old calculator and duplicate solo hospitality card are removed. GCN now has the owner-provided Friendly Sky membership destination; see FRIENDLY_SKY_CONNECTION.md.
