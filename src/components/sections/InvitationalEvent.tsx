@@ -18,13 +18,13 @@ export function InvitationalEvent() {
         <Image className="sg-hero-image" src="/images/briggs-aerial.webp" alt="Golden light over the fairways and casitas at Briggs Ranch Golf Club in San Antonio" fill preload quality={80} sizes="100vw"/>
         <div className="sg-hero-shade"/>
         <div className="sg-hero-inner">
-          <div className="sg-edition-line"><Link href="/invitation">GLOBAL <em>Invitational</em></Link><span>San Antonio, Texas <i/> 2027 Edition</span></div>
+          <div className="sg-edition-line"><Link href="/invitational">GLOBAL <em>Invitational</em></Link><span>San Antonio, Texas <i/> 2027 Edition</span></div>
           <div className="sg-hero-copy">
             <p className="sg-kicker"><span/> Selective entry. Meaningful competition.</p>
             <h1>A curated field.<br/><em>A competitive spirit.</em></h1>
             <div className="sg-hero-bottom">
               <div><p className="sg-hero-description">Forty two-person teams. Eighteen holes at Briggs Ranch.<br className="sg-desktop-break"/> Competitive golf followed by the Future in Finance Summit.</p><p className="sg-hero-entry">Golf from {usd(ticketOptions.solo.amount)} · Teams from {usd(ticketOptions.team.amount)}</p><div className="sg-hero-actions"><Link href={registrationHref("team")} className="sg-button">Explore golf entry <ArrowUpRight size={18}/></Link><Link href="/invitation/inquire/sponsor" className="sg-text-link">Explore Sponsorship <ArrowUpRight size={18}/></Link></div></div>
-              <a className="sg-round-link" href="#overview" aria-label="Discover the San Antonio edition"><span>Discover the<br/>San Antonio edition</span><span className="sg-circle"><ArrowDown size={25} strokeWidth={1.3} aria-hidden="true"/></span></a>
+              <a className="sg-round-link" href="#people" aria-label="Meet the hosts, speakers and media"><span>Meet the people<br/>behind the event</span><span className="sg-circle"><ArrowDown size={25} strokeWidth={1.3} aria-hidden="true"/></span></a>
             </div>
           </div>
           <div className="sg-hero-footer"><span>Briggs Ranch Golf Club · Future in Finance Summit</span><span>{eventDetails.dates}</span></div>
@@ -45,12 +45,14 @@ export function InvitationalEvent() {
         <a href="#register"><span>Your team experience</span><strong>{usd(ticketOptions.team.amount)}<span> / two golfers</span></strong><ArrowUpRight size={22} strokeWidth={1.3}/></a>
       </div>
 
-      <nav className="sg-subnav" aria-label="Event sections"><div className="sg-container"><a href="#golf">01 <span>The Invitational</span></a><a href="#competition">Competition details</a><a href="#summit">02 <span>The Summit</span></a><a href="#summit-program">Program preview</a><a href="#people">Hosts & speakers</a><a href="#gcn">GCN experiences</a><a href="#media">Media</a><a href="#event-partners">Sponsors & partners</a><a href="#register" className="sg-subnav-cta">Registration <ArrowUpRight size={16}/></a></div></nav>
+      <nav className="sg-subnav" aria-label="Event sections"><div className="sg-container"><a href="#people">Meet the people</a><a href="#people-media">Meet the media</a><a href="#golf">01 <span>The Invitational</span></a><a href="#competition">Competition details</a><a href="#summit">02 <span>The Summit</span></a><a href="#summit-program">Program preview</a><a href="#gcn">GCN experiences</a><a href="#media">Media opportunities</a><a href="#event-partners">Sponsors & partners</a><a href="#register" className="sg-subnav-cta">Registration <ArrowUpRight size={16}/></a></div></nav>
 
       <section id="overview" className="sg-intro sg-container">
         <div className="sg-margin-note"><span className="sg-kicker">The San Antonio edition</span><p>Good company.<br/>Shared perspective.<br/>A world of possibility.</p><span className="sg-tiny-mark" aria-hidden="true">G / I</span></div>
         <div><h2>Some conversations<br/>deserve a <em>different setting.</em></h2><div className="sg-intro-body"><p>A round at a remarkable private course. A room of people thinking about what comes next. The GLOBAL Invitational brings both together.</p><p>Join a curated gathering of investors, family offices, founders, advisors, and financial-market leaders for three connected days in San Antonio. Relationships begin on the fairway. The conversation continues at the Future in Finance Summit.</p></div></div>
       </section>
+
+      <EventPeople/>
 
       <section id="golf" className="sg-golf">
         <div className="sg-golf-photo"><Image src="/images/briggs-green.webp" alt="A flag on the second green at Briggs Ranch framed by oak trees and the evening sky" fill quality={80} sizes="(min-width: 900px) 55vw, 100vw"/><span className="sg-image-caption">Briggs Ranch Golf Club · San Antonio</span></div>
@@ -75,7 +77,6 @@ export function InvitationalEvent() {
         </div>
       </section>
 
-      <EventPeople/>
       <SummitProgram/>
 
       <section id="venue" className="sg-venue">
@@ -114,7 +115,7 @@ export function InvitationalEvent() {
 
       <section className="sg-closing"><Image src="/images/briggs-veranda.webp" alt="Evening light on the Briggs Ranch clubhouse veranda" fill quality={80} sizes="100vw"/><div className="sg-closing-shade"/><div className="sg-container"><p className="sg-kicker">The GLOBAL Invitational series</p><h2>San Antonio is<br/><em>only the beginning.</em></h2><p>One network. New perspectives. Further editions planned across U.S. and international destinations.</p><div><Link href="/invitation/inquire/future" className="sg-button">Get Future Event Updates <ArrowUpRight size={18}/></Link><Link href="/invitation" className="sg-text-link">Discover the series <ArrowRight size={18}/></Link></div><small>Future locations and dates will be announced when confirmed.</small></div></section>
 
-      <aside className="sg-booking-bar" aria-label="Participation shortcuts"><Link href="/invitation" className="sg-booking-mark">GLOBAL <em>Invitational</em></Link><p>Teams from {usd(ticketOptions.team.amount)} <span> / Hospitality optional</span></p><div><Link href="/invitation/inquire/sponsor" className="sg-booking-secondary">Explore Sponsorship <ArrowUpRight size={15}/></Link><Link href={registrationHref("team")} className="sg-button">Explore golf entry<ArrowUpRight size={16}/></Link></div></aside>
+      <aside className="sg-booking-bar" aria-label="Participation shortcuts"><Link href="/invitational" className="sg-booking-mark">GLOBAL <em>Invitational</em></Link><p>Teams from {usd(ticketOptions.team.amount)} <span> / Hospitality optional</span></p><div><Link href="/invitation/inquire/sponsor" className="sg-booking-secondary">Explore Sponsorship <ArrowUpRight size={15}/></Link><Link href={registrationHref("team")} className="sg-button">Explore golf entry<ArrowUpRight size={16}/></Link></div></aside>
     </SignatureMotion>
   );
 }

@@ -542,3 +542,33 @@ body:has(.signature-page) .site-header { animation: none; background: #101e30eb;
 .sg-person-copy .sg-bio-pending { color:#725c31; font-size:.875rem; border-top:1px solid #14282226; padding-top:1rem; margin-top:1.5rem; }
 .sg-speaker-duo + .sg-person-grid { margin-top:2rem; }
 @media(max-width:700px) { .sg-duo-grid { grid-template-columns:1fr; } .sg-duo-grid .sg-person-card + .sg-person-card { border-top:1px solid #14282226; } }
+
+/* Participant discovery and a shared, readable card scale. */
+.sg-people > .sg-container { max-width:1120px; }
+#people, .sg-people-group { scroll-margin-top:calc(var(--header-h) + 1.5rem); }
+.sg-people-directory { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-bottom:3rem; }
+.sg-people-directory > a { display:flex; flex-direction:column; gap:.75rem; padding:1.5rem; border:1px solid #14282230; background:#fff; }
+.sg-people-directory > a > span:first-child { font:400 1.5rem/1.25 Georgia,serif; }
+.sg-people-directory p { font-size:.9375rem; line-height:1.7; color:var(--sg-copy); }
+.sg-people-directory .sg-directory-action { display:flex; justify-content:space-between; gap:1rem; margin-top:auto; padding-top:.5rem; font-size:.875rem; color:#725c31; }
+.sg-people-directory a:hover { border-color:#8f713e; }
+.sg-people-directory a:focus-visible, .sg-subnav a:focus-visible, .sg-participant-shortcuts a:focus-visible { outline:2px solid #8f713e; outline-offset:4px; }
+#people .sg-person-photo { aspect-ratio:1; }
+#people-hosts .sg-person-grid, .sg-duo-grid { gap:1.5rem; }
+#people .sg-person-copy { padding:clamp(1.5rem,3vw,2.5rem); }
+#people .sg-person-copy h4 { font-size:clamp(2rem,3vw,3rem); }
+#people .sg-person-card:only-child { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem; }
+#elijah-smith .sg-person-photo img { object-position:center 25% !important; }
+/* The supplied media graphic is framed around its portrait without changing the original file. */
+#angel-livas .sg-person-photo img { transform:scale(1.35); transform-origin:right center; }
+.sg-subnav > div { flex-wrap:wrap; gap:.25rem 1.5rem; overflow:visible; }
+.sg-subnav a { font-size:.875rem; min-height:44px; }
+.sg-participant-shortcuts { display:flex; flex-wrap:wrap; gap:1rem 2rem; padding-block:1.5rem; border-bottom:1px solid #14282226; }
+.sg-participant-shortcuts a { display:inline-flex; align-items:center; min-height:44px; font-size:1rem; text-decoration:underline; text-underline-offset:5px; }
+@media(max-width:700px) {
+ .sg-people-directory { grid-template-columns:1fr; }
+ .sg-people-directory > a { padding:1.25rem; }
+ #people .sg-person-photo { aspect-ratio:4/5; }
+ #angel-livas .sg-person-photo img { transform:none; }
+ .sg-subnav > div { column-gap:1.25rem; }
+}

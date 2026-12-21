@@ -7,7 +7,7 @@ function PersonCard({ person }: { person: EventPerson }) {
   const website = publicWebsite(person.website);
   return <article className="sg-person-card" id={person.id}>
     <div className="sg-person-photo">
-      {person.headshot ? <Image src={person.headshot.src} alt={person.headshot.alt} fill quality={80} unoptimized={person.headshot.unoptimized} sizes="(min-width: 1000px) 30vw, (min-width: 600px) 45vw, 100vw" style={{ objectPosition: person.headshot.position ?? "center 30%" }} /> : <span className="sg-person-initials" aria-hidden="true">{person.name.split(/\s+/).slice(0, 2).map(part => part[0]).join("")}</span>}
+      {person.headshot ? <Image src={person.headshot.src} alt={person.headshot.alt} fill quality={80} unoptimized={person.headshot.unoptimized} sizes="(min-width: 1200px) 544px, (min-width: 701px) 45vw, 100vw" style={{ objectPosition: person.headshot.position ?? "center 30%" }} /> : <span className="sg-person-initials" aria-hidden="true">{person.name.split(/\s+/).slice(0, 2).map(part => part[0]).join("")}</span>}
       <span className="sg-person-role">{person.role}</span>
     </div>
     <div className="sg-person-copy"><h4>{person.name}</h4><p className="sg-person-title">{person.title}{person.organization ? ` | ${person.organization}` : ""}</p>{person.introduction && <p>{person.introduction}</p>}
@@ -22,7 +22,8 @@ function PersonCard({ person }: { person: EventPerson }) {
 export function EventPeople() {
   const people = publishedPeople();
   return <section id="people" className="sg-people" aria-labelledby="event-people-heading"><div className="sg-container">
-    <div className="sg-people-heading"><div><p className="sg-kicker">Hosts · GLOBAL Team · Speakers · Media</p><h2 id="event-people-heading">The people behind<br/><em>the conversation.</em></h2></div><div><p>A gathering takes its character from the people in the room. Meet the hosts, GLOBAL team, speakers, and media voices as the San Antonio lineup is announced.</p><Link className="sg-text-link" href="/invitation/inquire/speaker">Explore speaking opportunities</Link></div></div>
+    <div className="sg-people-heading"><div><p className="sg-kicker">San Antonio 2027 · Meet the people</p><h2 id="event-people-heading">The people behind<br/><em>the conversation.</em></h2></div><div><p>Meet the hosts, GLOBAL team, Summit speakers, and media joining the San Antonio edition. Explore each profile below; more participants will be announced as confirmed.</p><Link className="sg-text-link" href="/invitation/inquire/speaker">Explore speaking opportunities</Link></div></div>
+    <nav className="sg-people-directory" aria-label="Meet the event participants">{personGroups.map(group => <a key={group.id} href={`#people-${group.id}`}><span>{group.title}</span><p>{people.filter(person => person.group === group.id).map(person => person.name).join(" · ") || group.pending}</p><span className="sg-directory-action">Meet {group.id === "media" ? "the media" : group.id === "speakers" ? "the speakers" : "the hosts & team"} <span aria-hidden="true">↓</span></span></a>)}</nav>
     <div className={`sg-people-groups${people.length ? " sg-people-populated" : ""}`}>{personGroups.map(group => {
       const members = people.filter(person => person.group === group.id);
       const featured = members.filter(person => person.sharedFeature === "davis");

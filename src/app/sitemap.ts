@@ -6,6 +6,7 @@ import { getArticles } from "@/content/forum";
 const staticRoutes: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
   { path: "/invitation", priority: 0.9 },
+  { path: "/invitational", priority: 0.9 },
   { path: "/invitation/experiences", priority: 0.8 },
   { path: "/invitation/opportunities", priority: 0.7 },
   { path: "/invitation/inquire/summit", priority: 0.8 },

@@ -32,19 +32,21 @@ export const siteConfig = {
 
 export const primaryNav: NavItem[] = [
  { label: "Home", href: "/" }, { label: "About GLOBAL", href: "/about" },
- { label: "Ecosystem", href: "/ecosystem" }, { label: "GLOBAL Invitational", href: "/invitation" },
+ { label: "Ecosystem", href: "/ecosystem" }, { label: "GLOBAL Invitational", href: "/invitational" },
  { label: "Global South Access", href: "/south" }, { label: "Global Digital Access", href: "/digital" },
  { label: "Global Capital Network", href: "/capital" }, { label: "Partnerships", href: "/partnerships" },
  { label: "Registration", href: "/invitation/registration" }, { label: "Global Forum", href: "/forum" },
  { label: "Contact", href: "/contact" },
 ];
-export const desktopNav = primaryNav.filter(item => ["/about", "/ecosystem", "/invitation", "/partnerships"].includes(item.href));
+export const desktopNav = primaryNav.filter(item => ["/about", "/ecosystem", "/invitational", "/partnerships"].includes(item.href));
 
 export const primaryCta: NavItem = { label: "Connect With GLOBAL", href: "/contact" };
 
 export const invitationNav: NavItem[] = [
   { label: "Overview", href: "/invitation" },
-  { label: "San Antonio 2027", href: "/invitation/experiences/the-global-invitation-san-antonio-2027" },
+  { label: "San Antonio 2027", href: "/invitational" },
+  { label: "Meet the people", href: "/invitational#people" },
+  { label: "Meet the media", href: "/invitational#people-media" },
   { label: "Experiences", href: "/invitation/experiences" },
   { label: "Opportunities", href: "/invitation/opportunities" },
   { label: "Registration", href: "/invitation/registration" },

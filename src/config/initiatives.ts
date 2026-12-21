@@ -18,7 +18,7 @@ export const initiatives: Record<InitiativeId, Initiative> = {
     description:
       "GLOBAL Invitational brings together entrepreneurs, investors, institutional representatives, and strategic partners through private gatherings and considered introductions.",
     role: "The engagement layer — where people enter the ecosystem and relationships begin.",
-    href: "/invitation",
+    href: "/invitational",
     image: {
       src: "/images/briggs-clubhouse.webp",
       alt: "Aerial view of the Briggs Ranch clubhouse and surrounding golf course at golden hour",
